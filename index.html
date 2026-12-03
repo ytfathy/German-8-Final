@@ -188,7 +188,88 @@ body{background:#16293a;font-family:var(--h-body)}
 #learnApp .ghead h3{font-size:1.25rem;flex:1 1 300px}
 #learnApp .src{font-size:.75rem;font-weight:800;background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;white-space:nowrap}
 #learnApp .instr{color:var(--muted);font-weight:600;margin:0 0 10px;max-width:75ch}
-#learnApp .reading{background:var(--warnbg);border-left:5px solid var(--tape);padding:10px 14px;border-radius:10px;margin-bottom:10px;max-width:75ch}
+#learnApp .reading{background:var(--warnbg);border-left:5px solid var(--tape);padding:10px 14px;border-radius:10px;margin-bottom:10px;max-width:75ch;white-space:pre-line}
+/* Lernen: infographic (grammar lessons) */
+#learnApp .ig{display:flex;flex-direction:column;gap:26px}
+#learnApp .ig .en{color:var(--muted);font-weight:700;font-size:.85rem;font-family:var(--body)}
+#learnApp .ig-h{font-size:1.35rem;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#learnApp .ig-goals{background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px}
+#learnApp .ig-goals h3{font-size:1.3rem;margin-bottom:12px}
+#learnApp .ig-goals .en{color:#c9d2ea}
+#learnApp .ig-goals ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#learnApp .ig-goals li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;font-size:.95rem}
+#learnApp .ig-goals li b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--tape);margin-bottom:2px}
+#learnApp .ig-goals li small{display:block;color:#c9d2ea;margin-top:4px}
+#learnApp .ig-flow{display:grid;grid-template-columns:1fr auto 1.6fr auto 1fr;gap:10px;align-items:center}
+#learnApp .ig-split{display:grid;gap:10px}
+#learnApp .ig-arrow{font-size:1.6rem;color:var(--accent);font-weight:800;text-align:center}
+#learnApp .ig-node{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--accent);border-radius:14px;padding:12px 14px}
+#learnApp .ig-node > b{font-family:var(--display);font-size:1.15rem;margin-right:6px}
+#learnApp .ig-node .ig-ic{font-size:1.3rem;margin-right:6px}
+#learnApp .ig-node ul{margin:8px 0 0;padding-left:18px;font-weight:600}
+#learnApp .ig-node li{margin:2px 0}
+#learnApp .ig-node.inv{border-top-color:#2f6fe4}
+#learnApp .ig-node.yes{border-top-color:var(--ok);background:var(--okbg)}
+#learnApp .ig-node.no{border-top-color:var(--bad);background:var(--badbg)}
+#learnApp .ig-node.plan{border-top-color:#7c3aed}
+#learnApp .ig-why{margin-top:8px;background:#fff;border-radius:8px;padding:6px 10px;font-size:.92rem}
+#learnApp .ig-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#learnApp .ig-card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+#learnApp .ig-card b{font-family:var(--display);font-size:1.05rem}
+#learnApp .ig-card p{margin:6px 0 4px;font-weight:700}
+#learnApp .ig-card small{color:var(--muted)}
+#learnApp .ig-card mark{background:var(--tape);border-radius:4px;padding:0 4px}
+#learnApp .ig-card.c-yes{border-color:#9bd3ae;background:var(--okbg)}
+#learnApp .ig-card.c-joy{border-color:#f6d27a;background:var(--warnbg)}
+#learnApp .ig-card.c-offer{border-color:#b9c9f5;background:#eef3ff}
+#learnApp .ig-card.c-no{border-color:#f2a9b6;background:var(--badbg)}
+#learnApp .ig-card.c-why{border-color:#d7c3f7;background:#f5efff}
+#learnApp .ig-card.c-later{border-color:#a7dbe0;background:#eafafb}
+#learnApp .ig-tags{margin:12px 0 0;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#learnApp .ig-tags span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:600}
+#learnApp .ig-rule{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px}
+#learnApp .ig-bricks,#learnApp .ig-labels{display:grid;grid-template-columns:2.6fr .35fr .9fr .7fr 1.1fr 1fr;gap:6px}
+#learnApp .ig-bricks .br{display:grid;place-items:center;text-align:center;border-radius:10px;padding:12px 6px;font-weight:800;font-size:1.05rem;color:#fff}
+#learnApp .br.main{background:#64748b}
+#learnApp .br.comma{background:var(--bad)}
+#learnApp .br.weil{background:#2f6fe4}
+#learnApp .br.subj{background:#0f8b6c}
+#learnApp .br.rest{background:#94a3b8}
+#learnApp .br.verb{background:var(--accent);box-shadow:0 0 0 3px var(--tape)}
+#learnApp .ig-labels span{text-align:center;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-top:4px}
+#learnApp .ig-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+#learnApp .ig-points li{display:flex;gap:10px;align-items:center}
+#learnApp .ig-points li > i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.85rem;font-style:normal;font-weight:800}
+#learnApp .ig-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#learnApp .ig-cmp > div{border-radius:12px;padding:10px 14px;font-weight:700;border:2px solid}
+#learnApp .ig-cmp b{display:block;margin-bottom:2px}
+#learnApp .ig-cmp .bad{background:var(--badbg);border-color:#f2a9b6;color:var(--ink)}
+#learnApp .ig-cmp .bad b{color:var(--bad)}
+#learnApp .ig-cmp .bad u{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+#learnApp .ig-cmp .good{background:var(--okbg);border-color:#9bd3ae}
+#learnApp .ig-cmp .good b{color:var(--ok)}
+#learnApp .ig-cmp .good u{text-decoration:none;background:var(--tape);border-radius:4px;padding:0 4px}
+#learnApp .ig-chatwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+#learnApp .ig-chat{background:#e9eef7;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+#learnApp .ig-chat .msg{max-width:80%;padding:8px 12px 6px;border-radius:14px;font-weight:600;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+#learnApp .ig-chat .msg.l{align-self:flex-start;border-bottom-left-radius:4px}
+#learnApp .ig-chat .msg.r{align-self:flex-end;background:#dcf8c6;border-bottom-right-radius:4px}
+#learnApp .ig-chat .msg i{display:block;font-style:normal;font-size:.78rem;font-weight:800;color:var(--accent)}
+#learnApp .ig-chat .msg em{display:block;font-style:normal;font-size:.78rem;font-weight:800;color:var(--muted);margin-top:4px}
+#learnApp .ig-reg{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+#learnApp .ig-reg p{margin:2px 0 10px}
+#learnApp .ig-reg small{color:var(--muted)}
+#learnApp .ig-steps ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+#learnApp .ig-steps li{counter-increment:s;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px 12px 50px;position:relative}
+#learnApp .ig-steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+#learnApp .ig-steps li b{display:block;font-family:var(--display)}
+@media (max-width:760px){
+  #learnApp .ig-flow{grid-template-columns:1fr}
+  #learnApp .ig-arrow{transform:rotate(90deg)}
+  #learnApp .ig-chatwrap,#learnApp .ig-cmp{grid-template-columns:1fr}
+  #learnApp .ig-bricks,#learnApp .ig-labels{grid-template-columns:repeat(3,1fr)}
+  #learnApp .ig-labels{display:none}
+}
 #learnApp .item{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:34px 1fr;gap:4px 10px}
 #learnApp .item > .no{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
 #learnApp .item .q{font-weight:700;font-size:1.04rem;align-self:center}
@@ -468,7 +549,8 @@ body{background:#16293a;font-family:var(--h-body)}
         <button type="button" class="chipb" data-go="learn:akt2-test">🏁 Abschlusstest</button></div>
       <div class="mrow"><b>📐 Grammatik</b>
         <button type="button" class="chipb" data-go="learn:gram1-quiz">Lektion 1 · Sich verabreden</button>
-        <button type="button" class="chipb" data-go="learn:gram2-quiz">Lektion 2 · Wollt ihr kommen? (weil)</button></div>
+        <button type="button" class="chipb" data-go="learn:gram2-quiz">Lektion 2 · Wollt ihr kommen? (weil)</button>
+        <button type="button" class="chipb" data-go="learn:gram3-lernen">Lektion 3 · Einladungen: Kommst du mit?</button></div>
     </div>
     <div class="foot">Nach dem Buch „Erich ist verschwunden“ von Regine Böttcher und Susanne Lang.</div>
   </div>
@@ -1218,6 +1300,9 @@ const OPTS = {
   SH:  ["ist","sind","hat","haben","bin","habe"],
   G5:  ["Idee","Schade","mitbringen","Lust","Uhr"],
   W6:  ["A · Ja, gerne! Ich bringe einen Salat mit!","B · Oh, das ist aber schade. Was ist denn los?","C · Ich kann heute leider nicht. Morgen Abend?"],
+  KAT: ["Einladen","Zusagen","Absagen","Begründung","Angebot machen","Verschiebung"],
+  L10: ["gern","Überstunden","Einladung","Abend","leider"],
+  POS: ["1","2","3","4","5","6"],
   W7B: ["A · Dort gibt es viel Platz.","B · Sie sind nach Italien gefahren.","C · Er muss arbeiten.","D · Sein Auto ist kaputt.","E · Lisa liest gern.","F · Sie hat Geburtstag."]
 };
 
@@ -1293,6 +1378,215 @@ const GRAMMAR = [
         { type:"mc", q:"6. Lisas Eltern sind nicht da, …", opts:["weil sie sind nach Italien gefahren.","weil sie nach Italien sind gefahren.","weil sie nach Italien gefahren sind."], ans:2, expl:"… weil sie nach Italien gefahren sind. Perfekt: Hilfsverb (sind) ganz am Ende." }
       ]
     }
+  ]
+},
+{
+  id: "gram3", num: 3, gram: true,
+  titleDe: "Lektion 3 – Einladungen und Verabredungen: Kommst du mit?",
+  titleEn: "Lesson 3 – Invitations and arrangements: Are you coming?",
+  pages: "Kapitel 1 · Präsentation Deutsch 8. Klasse",
+  color: "#d9480f",
+  learn: `
+  <div class="ig">
+    <section class="ig-goals">
+      <h3>🎯 Heute lernst du … <span class="en">Success criteria</span></h3>
+      <ol>
+        <li><b>👀 Erkennen</b>Nimmt jemand eine Einladung an oder lehnt er sie ab?<small>I can tell if someone accepts or declines.</small></li>
+        <li><b>✍️ Antworten</b>Eine kurze Antwort auf eine Einladung schreiben oder sagen.<small>I can write/say a short reply.</small></li>
+        <li><b>🔗 Begründen</b>Einen Grund mit „weil“ + Verb am Ende nennen.<small>I can give a reason with „weil“.</small></li>
+        <li><b>🗓️ Planen</b>Mit einem Partner ein Treffen planen.<small>I can plan a meeting with a partner.</small></li>
+      </ol>
+    </section>
+
+    <section>
+      <h3 class="ig-h">1 · So läuft eine Verabredung <span class="en">How an arrangement works</span></h3>
+      <div class="ig-flow">
+        <div class="ig-node inv"><span class="ig-ic">💌</span><b>Einladen</b><span class="en">invite</span>
+          <ul><li>Hast du Lust, … zu …?</li><li>Kommst du mit?</li><li>Wollen wir am Samstag …?</li></ul></div>
+        <div class="ig-arrow" aria-hidden="true">➜</div>
+        <div class="ig-split">
+          <div class="ig-node yes"><span class="ig-ic">✅</span><b>Zusagen</b><span class="en">accept</span>
+            <ul><li>Ja, gern!</li><li>Klar, ich komme mit.</li><li>Das klingt super!</li><li>Ich freue mich.</li></ul></div>
+          <div class="ig-node no"><span class="ig-ic">❌</span><b>Absagen</b><span class="en">decline</span>
+            <ul><li>Tut mir leid, ich kann nicht.</li><li>Leider habe ich keine Zeit.</li><li>Vielleicht ein andermal?</li></ul>
+            <div class="ig-why">+ Grund: <b>…, weil ich lernen muss.</b></div></div>
+        </div>
+        <div class="ig-arrow" aria-hidden="true">➜</div>
+        <div class="ig-node plan"><span class="ig-ic">📍</span><b>Planen</b><span class="en">make a plan</span>
+          <ul><li>Wann und wo treffen wir uns?</li><li>Um wie viel Uhr?</li><li>Geht es auch später?</li><li>Kann ich was mitbringen?</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">2 · Redemittel <span class="en">Useful phrases</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card c-yes"><b>✅ Zusage</b><p>Ja, gern. · Ich komme. · Bis später! · Bis heute Abend!</p><small>Yes, gladly. · I'll come. · See you later!</small></div>
+        <div class="ig-card c-joy"><b>😊 Freude zeigen</b><p>Ich freue mich.</p><small>I'm looking forward to it.</small></div>
+        <div class="ig-card c-offer"><b>🎁 Angebot machen</b><p>Soll ich etwas mitbringen? · Kann ich was mitbringen?</p><small>Should I bring something? · Can I bring something?</small></div>
+        <div class="ig-card c-no"><b>❌ Absage</b><p>Leider nicht. · Es tut mir leid. · Ich kann nicht.</p><small>Unfortunately not. · I'm sorry. · I can't.</small></div>
+        <div class="ig-card c-why"><b>💬 Begründung</b><p>Ich muss arbeiten. · Ich habe Überstunden. · Ich besuche meinen Vater. Er hat die Grippe.</p><small>I have to work. · I have overtime. · I'm visiting my father. He has the flu.</small></div>
+        <div class="ig-card c-later"><b>⏰ Verschiebung</b><p>Geht es auch später? · Ist das in Ordnung / okay?</p><small>Is later also possible? · Is that okay?</small></div>
+      </div>
+      <p class="ig-tags">Typische Gründe: <span>ich muss lernen</span><span>ich habe Training</span><span>ich bin krank</span><span>ich besuche meine Oma</span></p>
+    </section>
+
+    <section>
+      <h3 class="ig-h">3 · Grammatik: Begründen mit „weil“ <span class="en">Giving reasons with „weil“ (= because)</span></h3>
+      <div class="ig-rule">
+        <div class="ig-bricks" aria-label="Hauptsatz, Komma, weil, Subjekt, Rest, Verb am Ende">
+          <span class="br main">Ich kann nicht kommen</span><span class="br comma">,</span><span class="br weil">weil</span><span class="br subj">ich</span><span class="br rest">Training</span><span class="br verb">habe.</span>
+        </div>
+        <div class="ig-labels"><span>Hauptsatz</span><span>Komma!</span><span>weil</span><span>Subjekt</span><span>…</span><span>Verb am Ende</span></div>
+        <ul class="ig-points">
+          <li><i>1</i><span>Vor „weil“ steht ein <b>Komma</b>.</span></li>
+          <li><i>2</i><span>Nach „weil“ kommt zuerst das <b>Subjekt</b> (ich, er, sie …).</span></li>
+          <li><i>3</i><span>Das konjugierte <b>Verb</b> geht ganz <b>ans Ende</b>.</span></li>
+        </ul>
+      </div>
+      <div class="ig-cmp">
+        <div class="bad"><b>❌ Falsch</b>Mein Vater kommt später, weil er <u>muss</u> arbeiten.</div>
+        <div class="good"><b>✅ Richtig</b>Mein Vater kommt später, weil er arbeiten <u>muss</u>.</div>
+      </div>
+      <div class="ig-cards three">
+        <div class="ig-card"><b>Normales Verb</b><p>…, weil der Film interessant <mark>ist</mark>.</p></div>
+        <div class="ig-card"><b>Modalverb</b><p>…, weil ich lernen <mark>muss</mark>.</p><small>Infinitiv + Modalverb am Ende</small></div>
+        <div class="ig-card"><b>Perfekt</b><p>…, weil sie nach Italien gefahren <mark>sind</mark>.</p><small>Partizip + haben/sein am Ende</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">4 · Lesen: Chatnachrichten verstehen <span class="en">Reading chat messages</span></h3>
+      <div class="ig-chatwrap">
+        <div class="ig-chat">
+          <div class="msg l"><i>Mia</i>Hi Jonas! Kommst du am Samstag mit ins Kino?<em>💌 Einladung</em></div>
+          <div class="msg r"><i>Jonas</i>Leider nicht, ich habe Fußballtraining.<em>❌ Absage + Grund</em></div>
+          <div class="msg l"><i>Mia</i>Schade! Und am Sonntag?<em>🔁 neuer Vorschlag</em></div>
+          <div class="msg r"><i>Jonas</i>Ja, gern! Um 15 Uhr am Bahnhof?<em>✅ Zusage + Plan</em></div>
+        </div>
+        <div class="ig-reg">
+          <b>💬 Informell (Chat mit Freunden)</b>
+          <p>„Hi“, „du“, kurze Sätze, „Schade!“, „Klar!“</p>
+          <b>🏢 Formell (z. B. Lehrer, Chef)</b>
+          <p>„Guten Tag“, „Sie“, „Leider kann ich nicht kommen.“</p>
+          <small>Wie im Englischen: „Hey, coming?“ ↔ „Would you like to join us?“</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="ig-steps">
+      <h3 class="ig-h">5 · Kommunikation: Plant eine Verabredung <span class="en">Plan with a partner</span></h3>
+      <ol>
+        <li><b>Einladen</b> Aktivität, Tag, Uhrzeit</li>
+        <li><b>Reagieren</b> zusagen oder absagen – mit „weil“</li>
+        <li><b>Planen</b> Treffpunkt und Uhrzeit, dann Rollen tauschen</li>
+        <li><b>Schreiben</b> eine kurze Chat-Nachricht</li>
+      </ol>
+    </section>
+
+    <div class="actions"><button type="button" class="btn" data-tab="quiz">Jetzt üben: Quiz →</button></div>
+    <p class="hint">Mehr Übungen zum Thema: <a href="#gram1-quiz">Lektion 1 (Übung 5b)</a> · <a href="#gram2-quiz">Lektion 2 (Übungen 6, 7b, 7c – weil)</a></p>
+  </div>`,
+  groups: [
+    {
+      id: "lesen", title: "Lesen: Chatnachrichten verstehen", src: "Präsentation · Lesen",
+      instr: "Lies den Chat und wähle die richtige Antwort.",
+      reading: "Mia: Hi Jonas! Kommst du am Samstag mit ins Kino?\nJonas: Leider nicht, ich habe Fußballtraining.\nMia: Schade! Und am Sonntag?\nJonas: Ja, gern! Um 15 Uhr am Bahnhof?",
+      items: [
+        { type:"mc", q:"1. Wer lädt wen wozu ein?", opts:["Jonas lädt Mia ins Kino ein.","Mia lädt Jonas ins Kino ein.","Mia lädt Jonas zum Fußballtraining ein."], ans:1 },
+        { type:"mc", q:"2. Was sagt Jonas für Samstag?", opts:["Er sagt ab, weil er Fußballtraining hat.","Er sagt zu, weil er Kino mag.","Er sagt ab, weil er krank ist."], ans:0 },
+        { type:"mc", q:"3. Und für Sonntag?", opts:["Er sagt wieder ab.","Er sagt zu: um 13 Uhr im Kino.","Er sagt zu: um 15 Uhr am Bahnhof."], ans:2 },
+        { type:"mc", q:"4. Ist der Chat formell oder informell? Woran erkennst du das?", opts:["Formell – sie sagen „Sie“.","Informell – „Hi“, „du“ und kurze Sätze.","Formell – es ist eine Nachricht."], ans:1, expl:"Unter Freunden: „Hi“, „du“, „Schade!“ – das ist informell." }
+      ]
+    },
+    {
+      id: "wort", title: "Wortschatz: Einladen, zusagen, absagen", src: "Präsentation · Wortschatz & Redemittel",
+      instr: "Was macht dieser Satz? Wähle die passende Kategorie.",
+      items: [
+        { type:"mc", q:"„Hast du Lust, ins Kino zu gehen?“", opts:"KAT", ans:0 },
+        { type:"mc", q:"„Das klingt super!“", opts:"KAT", ans:1 },
+        { type:"mc", q:"„Tut mir leid, ich kann nicht.“", opts:"KAT", ans:2 },
+        { type:"mc", q:"„Ich habe Training.“", opts:"KAT", ans:3 },
+        { type:"mc", q:"„Kann ich was mitbringen?“", opts:"KAT", ans:4 },
+        { type:"mc", q:"„Geht es auch später?“", opts:"KAT", ans:5 },
+        { type:"mc", q:"„Kommst du mit?“", opts:"KAT", ans:0 },
+        { type:"mc", q:"„Vielleicht ein andermal?“", opts:"KAT", ans:2 },
+        { type:"mc", q:"„Klar, ich komme mit.“", opts:"KAT", ans:1 },
+        { type:"mc", q:"„Ich muss arbeiten.“", opts:"KAT", ans:3 }
+      ]
+    },
+    {
+      id: "luecke", title: "Übung: Lücken füllen", src: "Präsentation · Übungen",
+      instr: "Setze die passenden Wörter ein: gern · Überstunden · Einladung · Abend · leider.",
+      items: [
+        { type:"gap", q:"Danke für die ___.", gaps:[{opts:"L10", ans:["Einladung"]}] },
+        { type:"gap", q:"Ich kann heute ___ nicht kommen.", gaps:[{opts:"L10", ans:["leider"]}] },
+        { type:"gap", q:"Ich habe noch ___, weil ich arbeiten muss.", gaps:[{opts:"L10", ans:["Überstunden"]}] },
+        { type:"gap", q:"Bis heute ___ bei dir!", gaps:[{opts:"L10", ans:["Abend"]}] },
+        { type:"gap", q:"Ich komme sehr ___.", gaps:[{opts:"L10", ans:["gern"]}] }
+      ]
+    },
+    {
+      id: "8a1", title: "Übung 8a: Ordnen Sie das Gespräch – Gespräch 1", src: "Kapitel 1 · Übung 8a · Audio 1.8",
+      instr: "Welche Nummer (1–6) hat der Satz im Gespräch? ● = Person B fängt an.",
+      items: [
+        { type:"gap", q:"○ Oh ja, gern. Und wann möchtest du gehen? Samstag oder Sonntag?\nNummer: ___", gaps:[{opts:"POS", ans:["4"]}] },
+        { type:"gap", q:"○ Ja, das finde ich gut.\nNummer: ___", gaps:[{opts:"POS", ans:["6"]}] },
+        { type:"gap", q:"○ Schade, das geht leider nicht. Morgen bin ich bei meinen Eltern.\nNummer: ___", gaps:[{opts:"POS", ans:["2"]}] },
+        { type:"gap", q:"● Samstag ist super. Am Nachmittag, so um drei Uhr?\nNummer: ___", gaps:[{opts:"POS", ans:["5"]}] },
+        { type:"gap", q:"● Ich gehe morgen ins Museum. Kommst du mit?\nNummer: ___", gaps:[{opts:"POS", ans:["1"]}] },
+        { type:"gap", q:"● Wir können auch am Wochenende zusammen gehen.\nNummer: ___", gaps:[{opts:"POS", ans:["3"]}] }
+      ]
+    },
+    {
+      id: "8a2", title: "Übung 8a: Ordnen Sie das Gespräch – Gespräch 2", src: "Kapitel 1 · Übung 8a · Audio 1.9",
+      instr: "Welche Nummer (1–6) hat der Satz im Gespräch?",
+      items: [
+        { type:"gap", q:"● Ja, klar. Nachmittags geht auch.\nNummer: ___", gaps:[{opts:"POS", ans:["5"]}] },
+        { type:"gap", q:"○ Da kann ich leider nicht, weil ich arbeiten muss.\nNummer: ___", gaps:[{opts:"POS", ans:["2"]}] },
+        { type:"gap", q:"○ Geht es auch ein bisschen später? Vielleicht so um 14 Uhr?\nNummer: ___", gaps:[{opts:"POS", ans:["4"]}] },
+        { type:"gap", q:"○ Super, dann komme ich gern mit.\nNummer: ___", gaps:[{opts:"POS", ans:["6"]}] },
+        { type:"gap", q:"● Ich möchte am Freitag eine Radtour machen. Hast du auch Lust?\nNummer: ___", gaps:[{opts:"POS", ans:["1"]}] },
+        { type:"gap", q:"● Und am Samstag? So um 11 Uhr?\nNummer: ___", gaps:[{opts:"POS", ans:["3"]}] }
+      ]
+    },
+    {
+      id: "weil", title: "Grammatik: Die weil-Regel", src: "Präsentation · Grammatik",
+      instr: "Wähle die richtige Antwort.",
+      items: [
+        { type:"mc", q:"„weil“ bedeutet auf Englisch …", opts:["but","because","when"], ans:1 },
+        { type:"mc", q:"Was steht vor „weil“?", opts:["ein Punkt","ein Komma","nichts"], ans:1 },
+        { type:"mc", q:"Wo steht das konjugierte Verb im weil-Satz?", opts:["direkt nach „weil“","an Position 2","ganz am Ende"], ans:2 },
+        { type:"mc", q:"Ich komme gern mit, …", opts:["weil der Film ist interessant.","weil der Film interessant ist.","weil ist der Film interessant."], ans:1, expl:"Verb (ist) am Ende." },
+        { type:"mc", q:"Ich bleibe zu Hause, …", opts:["weil ich lernen muss.","weil ich muss lernen.","weil muss ich lernen."], ans:0, expl:"Modalverb (muss) ganz am Ende." }
+      ]
+    },
+    {
+      id: "7d", title: "Übung 7d: Korrigieren Sie die Sätze", src: "Kapitel 1 · Übung 7d",
+      instr: "Der weil-Satz ist falsch. Welche Korrektur ist richtig?",
+      items: [
+        { type:"mc", q:"1. Ben hat seine Freunde lange nicht gesehen, weil im Urlaub war er.", opts:["…, weil er war im Urlaub.","…, weil er im Urlaub war.","…, weil war er im Urlaub."], ans:1, expl:"… weil er im Urlaub war. Verb: war" },
+        { type:"mc", q:"2. Er war im Allgäu, weil seine Eltern wohnen dort.", opts:["…, weil seine Eltern dort wohnen.","…, weil wohnen seine Eltern dort.","…, weil seine Eltern wohnen dort."], ans:0, expl:"… weil seine Eltern dort wohnen. Verb: wohnen" },
+        { type:"mc", q:"3. Marvin muss arbeiten, weil ist krank seine Kollegin.", opts:["…, weil seine Kollegin ist krank.","…, weil ist seine Kollegin krank.","…, weil seine Kollegin krank ist."], ans:2, expl:"… weil seine Kollegin krank ist. Verb: ist" },
+        { type:"mc", q:"4. Felix kommt zu spät, weil ist sein Bus nicht gefahren.", opts:["…, weil sein Bus nicht gefahren ist.","…, weil sein Bus ist nicht gefahren.","…, weil ist sein Bus nicht gefahren."], ans:0, expl:"… weil sein Bus nicht gefahren ist. Perfekt: ist am Ende" },
+        { type:"mc", q:"5. Lea ist müde, weil hat sie gelernt viel.", opts:["…, weil sie hat viel gelernt.","…, weil hat sie viel gelernt.","…, weil sie viel gelernt hat."], ans:2, expl:"… weil sie viel gelernt hat. Perfekt: hat am Ende" },
+        { type:"mc", q:"6. Lea fährt nach Ulm, weil sie will besuchen ihren Vater.", opts:["…, weil sie will ihren Vater besuchen.","…, weil sie ihren Vater besuchen will.","…, weil sie ihren Vater will besuchen."], ans:1, expl:"… weil sie ihren Vater besuchen will. Modalverb (will) am Ende" }
+      ]
+    },
+    {
+      id: "eigen", title: "Was passt? Zusage, Absage, Begründung, Angebot", src: "Präsentation · Eigene Sätze",
+      instr: "Welcher Satz passt zu der Kategorie?",
+      items: [
+        { type:"mc", q:"Zusage", opts:["Leider kann ich nicht kommen.","Das ist eine gute Idee.","Kann ich etwas mitbringen?"], ans:1 },
+        { type:"mc", q:"Absage", opts:["Leider kann ich nicht kommen.","Ja, gern!","…, weil ich eine Prüfung habe."], ans:0 },
+        { type:"mc", q:"Begründung", opts:["Bis heute Abend!","Kommst du mit?","…, weil ich eine Prüfung habe."], ans:2 },
+        { type:"mc", q:"Angebot", opts:["Kann ich etwas mitbringen?","Tut mir leid.","Ich freue mich."], ans:0 }
+      ]
+    }
+  ],
+  tasks: [
+    { title:"Eigene Sätze schreiben", src:"Präsentation · Aufgabe", text:"Schreibe zu jeder Kategorie ein Beispiel mit deinen eigenen Wörtern.", start:"Zusage: \nAbsage: \nBegründung (weil …): \nAngebot: " },
+    { title:"Kommunikation: Eine Verabredung als Chat", src:"Präsentation · Partnerarbeit", text:"1 Lade deine Partnerin / deinen Partner ein: Aktivität, Tag, Uhrzeit.\n2 Reagiere: zusagen oder absagen, mit einem Grund („weil“).\n3 Plant Treffpunkt und Uhrzeit. Tauscht dann die Rollen.\n4 Schreibt eine kurze Chat-Nachricht mit eurer Verabredung.\nHilfe: Hast du Lust, … zu …? · Ja, gern! / Klar, ich komme mit. · Leider kann ich nicht, weil … · Wann und wo treffen wir uns?", start:"A: \nB: \nA: \nB: " },
+    { title:"Exit Ticket", src:"Präsentation · Reflexion", text:"Ich habe gelernt, wie man einlädt, zusagt und absagt.\nMein Satz mit „weil“: Ich kann nicht kommen, weil …\nDas war schwierig und das möchte ich üben:", start:"Mein Satz mit „weil“: Ich kann nicht kommen, weil \nDas war schwierig: " }
   ]
 }
 ];
@@ -1821,7 +2115,9 @@ const CATS = [
   ["phrases","Ausdrücke","Expressions & phrases"]
 ];
 const short = t => t.includes(":") ? t.split(":").slice(1).join(":").trim() : t;
-const TABS = [["video","🎬","Video"],["wortschatz","📚","Wortschatz"],["quiz","❓","Quiz"],["test","🏁","Abschlusstest"]];
+const TABS = [["lernen","📘","Lernen"],["video","🎬","Video"],["wortschatz","📚","Wortschatz"],["quiz","❓","Quiz"],["test","🏁","Abschlusstest"]];
+// grammar lessons: Lernen (only if it has an infographic) + Quiz + Test; Akt units: no Lernen
+const tabsFor = u => TABS.filter(([k]) => u.gram ? (k==="quiz" || k==="test" || (k==="lernen" && u.learn)) : k!=="lernen");
 
 /* ---------- prepare items ---------- */
 const ALL = UNITS.concat(GRAMMAR);
@@ -1961,8 +2257,9 @@ function render(){
       <div class="en">${esc(u.titleEn)}</div>
     </section>
     <div class="tabs" role="tablist">
-      ${TABS.filter(([k]) => !u.gram || k==="quiz" || k==="test").map(([k,ic,l]) => `<button type="button" class="tab" role="tab" id="tab-${k}" aria-selected="${S.tab===k}" data-tab="${k}"><span class="ic" aria-hidden="true">${ic}</span>${l}${badge(u,k)}</button>`).join("")}
+      ${tabsFor(u).map(([k,ic,l]) => `<button type="button" class="tab" role="tab" id="tab-${k}" aria-selected="${S.tab===k}" data-tab="${k}"><span class="ic" aria-hidden="true">${ic}</span>${l}${badge(u,k)}</button>`).join("")}
     </div>
+    ${u.learn ? `<section class="panel ${S.tab==="lernen"?"on":""}" id="p-lernen">${u.learn}</section>` : ""}
     ${u.gram ? "" : `<section class="panel ${S.tab==="video"?"on":""}" id="p-video">${videoHTML(u)}</section>
     <section class="panel vocabp ${S.tab==="wortschatz"?"on":""}" id="p-wortschatz">${vocabToolsHTML()}<div id="vocabsheets"></div></section>`}
     <section class="panel ${S.tab==="quiz"?"on":""}" id="p-quiz">${quizHTML(u)}</section>
@@ -2276,7 +2573,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button, a[data-jump], .vc");
   if (!t) return;
   const u = unitById(S.unit);
-  if (t.dataset.unit){ S.unit = t.dataset.unit; S.tab = unitById(S.unit).gram ? "quiz" : "video"; store.set("unit", S.unit); go(); return; }
+  if (t.dataset.unit){ S.unit = t.dataset.unit; S.tab = tabsFor(unitById(S.unit))[0][0]; store.set("unit", S.unit); go(); return; }
   if (t.dataset.tab){ switchTab(t.dataset.tab); window.scrollTo({top:0}); return; }
   if (t.dataset.cat){ S.cat = t.dataset.cat; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===t)); renderVocab(u); return; }
   if (t.dataset.jump){ e.preventDefault(); document.getElementById(t.dataset.jump).scrollIntoView({block:"start"}); return; }
@@ -2355,11 +2652,11 @@ function go(){ const h = S.unit + "-" + S.tab; if (location.hash.slice(1) !== h)
 function fromHash(){
   const h = location.hash.slice(1);
   if (h === "sheets"){ return printSheets(); }
-  const m = h.match(/^(akt\d|gram\d)(?:-(video|wortschatz|quiz|test))?$/);
+  const m = h.match(/^(akt\d|gram\d)(?:-(lernen|video|wortschatz|quiz|test))?$/);
   S.unit = m ? m[1] : (store.get("unit", null) || UNITS[0].id);
-  S.tab = m && m[2] ? m[2] : "video";
   if (!ALL.some(u => u.id === S.unit)) S.unit = UNITS[0].id;
-  if (unitById(S.unit).gram && S.tab !== "test") S.tab = "quiz";
+  const tabs = tabsFor(unitById(S.unit)).map(t => t[0]);
+  S.tab = m && tabs.includes(m[2]) ? m[2] : tabs[0];
   render();
 }
 
@@ -2759,7 +3056,7 @@ window.Book = { stop: stopAll, cover: showCover, openAt(n){ const i = Math.min(S
   function route(){
     const h = location.hash.slice(1);
     let m;
-    if ((m = h.match(/^(akt\d|gram\d)(-(video|wortschatz|quiz|test))?$/))) App.learn(h);
+    if ((m = h.match(/^(akt\d|gram\d)(-(lernen|video|wortschatz|quiz|test))?$/))) App.learn(h);
     else if ((m = h.match(/^seite-(\d+)$/))) App.book(Number(m[1]));
     else if (h === "bilderbuch") App.book();
     else App.home();
