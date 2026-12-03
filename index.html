@@ -1325,6 +1325,11 @@ const OPTS = {
   POS: ["1","2","3","4","5","6"],
   HW1: ["Um wie viel Uhr?","weil ich meiner Mutter im Haushalt helfen muss.","Super, bis Sonntag!"],
   HW8: ["Uhr","Lust","weil","Einladung","leider","mitbringen","gern"],
+  POS10: ["1","2","3","4","5","6","7","8","9","10"],
+  W2E: ["thanks for the invitation","I come gladly.","Unfortunately, I can't come.","I have overtime.","See you later!","See you this evening!","I have to work."],
+  W2D: ["Hast du am Samstag Zeit?","Hast du auch Lust?","Und um wie viel Uhr geht es los?","Kann ich Dana mitbringen?","Einverstanden, bis Samstag!","Ich komme gleich."],
+  KAT2: ["Zusage","Verschiebung","Absage","Begründung","Angebot"],
+  W2R: ["A · Nein, alles da, komm einfach!","B · Aber sicher, kein Problem und bring deinen Hund mit.","C · Das ist aber schade. Was ist denn los?"],
   W7B: ["A · Dort gibt es viel Platz.","B · Sie sind nach Italien gefahren.","C · Er muss arbeiten.","D · Sein Auto ist kaputt.","E · Lisa liest gern.","F · Sie hat Geburtstag."]
 };
 
@@ -1685,6 +1690,73 @@ const GRAMMAR = [
         { type:"mc", q:"Karma: Leider kann ich nicht so früh kommen, weil ich bis 18 Uhr Basketball spiele.", opts:["Unfortunately I can't come that early because I'm playing basketball until 6 p.m.","Unfortunately I can't come that late because I'm playing football until 8 p.m.","Luckily I can come early because I'm not playing basketball."], ans:0 },
         { type:"mc", q:"Mayan: Kein Problem. Komm einfach, wenn du fertig bist.", opts:["That's a problem. Don't come if you're tired.","No problem. Just come when you're finished.","No problem. Come early, then you're ready."], ans:1 },
         { type:"mc", q:"Karma: Okay, ich freue mich!", opts:["Okay, I'm sorry!","Okay, I'm free!","Okay, I'm looking forward to it!"], ans:2 }
+      ]
+    },
+    /* ---------- W2 HW „weil & Redemittel über Einladung“ (Schoology) – Frage 07 = Lektion 1, Übung 5b ---------- */
+    {
+      id: "w2a", title: "W2 HW · Verbindet! Was passt zusammen?", src: "W2 HW · Frage 01",
+      instr: "Welche englische Bedeutung passt?",
+      items: [
+        { type:"mc", q:"Danke für die Einladung!", opts:"W2E", ans:0 },
+        { type:"mc", q:"Ich komme gern.", opts:"W2E", ans:1 },
+        { type:"mc", q:"Ich kann leider nicht kommen.", opts:"W2E", ans:2 },
+        { type:"mc", q:"Ich habe Überstunden.", opts:"W2E", ans:3 },
+        { type:"mc", q:"Bis später!", opts:"W2E", ans:4 },
+        { type:"mc", q:"Bis heute Abend!", opts:"W2E", ans:5 },
+        { type:"mc", q:"Ich muss arbeiten.", opts:"W2E", ans:6 }
+      ]
+    },
+    {
+      id: "w2b", title: "W2 HW · Sätze mit weil und Verben", src: "W2 HW · Fragen 02, 03, 04, 09, 10, 11",
+      instr: "Welcher Satz ist richtig? Tipp: Im weil-Satz steht das Verb am Ende.",
+      items: [
+        { type:"mc", q:"Ahmed schreibt an die Freunde, weil … (Er möchte sie zum Essen einladen.)", opts:["…, weil er möchte sie zum Essen einladen.","…, weil er sie zum Essen einladen möchte.","…, weil er sie möchte zum Essen einladen."], ans:1, expl:"Modalverb (möchte) ganz am Ende." },
+        { type:"mc", q:"Eyad kommt gern, weil … (Er hat Adam nicht lange gesehen.)", opts:["…, weil er Adam nicht lange gesehen hat.","…, weil er hat Adam nicht lange gesehen.","…, weil er Adam hat nicht lange gesehen."], ans:0, expl:"Perfekt: Partizip (gesehen) + hat am Ende." },
+        { type:"mc", q:"Schreib die Verben richtig: Hamed (können) nicht kommen, weil er (besuchen) seinen Vater.", opts:["Hamed können nicht kommen, weil er seinen Vater besuchen.","Hamed kann nicht kommen, weil er besucht seinen Vater.","Hamed kann nicht kommen, weil er seinen Vater besucht."], ans:2, expl:"er kann · er besucht – im weil-Satz am Ende." },
+        { type:"mc", q:"Verbinde mit weil: Karma kann nicht kommen. Sie besucht ihren Opa.", opts:["Karma kann nicht kommen, weil sie ihren Opa besucht.","Karma kann nicht kommen, weil sie besucht ihren Opa.","Karma kann nicht kommen, weil besucht sie ihren Opa."], ans:0 },
+        { type:"mc", q:"Schreib das Verb richtig: Ufuk (einladen) seine Freunde.", opts:["Ufuk einladet seine Freunde.","Ufuk lädt seine Freunde ein.","Ufuk ladet seine Freunde ein."], ans:1, expl:"einladen ist trennbar: er lädt … ein (a → ä)." },
+        { type:"mc", q:"Beantworte: Warum kommst du heute nicht?", opts:["Ich komme heute nicht, weil ich bin krank.","Ich komme heute nicht, weil bin ich krank.","Ich komme heute nicht, weil ich krank bin."], ans:2 }
+      ]
+    },
+    {
+      id: "w2c", title: "W2 HW · Ordne diesen Dialog!", src: "W2 HW · Frage 05",
+      instr: "Welche Nummer (1–10) hat der Satz im Dialog?",
+      items: [
+        { type:"gap", q:"Okay, bis später!\nNummer: ___", gaps:[{opts:"POS10", ans:["9","10"]}], expl:"„Okay, bis später!“ und „Also, bis dann!“ kommen am Ende (9 und 10)." },
+        { type:"gap", q:"Es geht leider nicht.\nNummer: ___", gaps:[{opts:"POS10", ans:["2"]}] },
+        { type:"gap", q:"Wollen wir heute ins Kino gehen?\nNummer: ___", gaps:[{opts:"POS10", ans:["1"]}] },
+        { type:"gap", q:"Passt es morgen um 7 Uhr?\nNummer: ___", gaps:[{opts:"POS10", ans:["5"]}] },
+        { type:"gap", q:"Warum?\nNummer: ___", gaps:[{opts:"POS10", ans:["3"]}] },
+        { type:"gap", q:"Ich muss heute für die Prüfung lernen.\nNummer: ___", gaps:[{opts:"POS10", ans:["4"]}] },
+        { type:"gap", q:"Okay, morgen passt gut.\nNummer: ___", gaps:[{opts:"POS10", ans:["6"]}] },
+        { type:"gap", q:"Wo wollen wir uns treffen?\nNummer: ___", gaps:[{opts:"POS10", ans:["7"]}] },
+        { type:"gap", q:"Wir können uns vor dem Kino treffen.\nNummer: ___", gaps:[{opts:"POS10", ans:["8"]}] },
+        { type:"gap", q:"Also, bis dann!\nNummer: ___", gaps:[{opts:"POS10", ans:["9","10"]}] }
+      ]
+    },
+    {
+      id: "w2d", title: "W2 HW · Seba lädt Renad ein", src: "W2 HW · Frage 08",
+      instr: "Seba (A) lädt Renad (B) ein. Wähle die passende Antwort.",
+      items: [
+        { type:"gap", q:"○ Seba: Hallo Renad! ___\n● Renad: Ja, warum?", gaps:[{opts:"W2D", ans:["Hast du am Samstag Zeit?"]}] },
+        { type:"gap", q:"○ Seba: Ich möchte ins Kino gehen. ___", gaps:[{opts:"W2D", ans:["Hast du auch Lust?"]}] },
+        { type:"gap", q:"● Renad: Oh ja, gern! ___\n○ Seba: Um 18 Uhr.", gaps:[{opts:"W2D", ans:["Und um wie viel Uhr geht es los?"]}] },
+        { type:"gap", q:"● Renad: ___\n○ Seba: Ja, gern! Bis Samstag.", gaps:[{opts:"W2D", ans:["Kann ich Dana mitbringen?"]}] },
+        { type:"gap", q:"● Renad: ___", gaps:[{opts:"W2D", ans:["Einverstanden, bis Samstag!"]}], expl:"Seba sagt „Bis Samstag“ – Renad antwortet: Einverstanden, bis Samstag! („Ich komme gleich“ = I'm coming right now – passt nicht.)" }
+      ]
+    },
+    {
+      id: "w2e", title: "W2 HW · Redemittel – was passt zusammen?", src: "W2 HW · Matching",
+      instr: "Welche Kategorie passt? Und welche Antwort passt zu der Nachricht?",
+      items: [
+        { type:"mc", q:"„Ich habe dich lange nicht gesehen. Ich komme gern.“", opts:"KAT2", ans:0 },
+        { type:"mc", q:"„Ich komme spät, erst um 9 Uhr. Ich muss arbeiten. Ich habe Überstunden.“", opts:"KAT2", ans:1 },
+        { type:"mc", q:"„Ich kann leider nicht kommen. Es tut mir leid.“", opts:"KAT2", ans:2 },
+        { type:"mc", q:"„Ich kann nicht kommen, weil ich Überstunden habe.“", opts:"KAT2", ans:3 },
+        { type:"mc", q:"„Soll ich etwas mitbringen?“", opts:"KAT2", ans:4 },
+        { type:"mc", q:"Nachricht: „Lange nicht gesehen, komme gern. Kann ich etwas mitbringen?“", opts:"W2R", ans:0 },
+        { type:"mc", q:"Nachricht: „Ich komme erst um 9 Uhr, muss arbeiten. Ist das auch okay?“", opts:"W2R", ans:1 },
+        { type:"mc", q:"Nachricht: „Ich kann leider nicht kommen.“", opts:"W2R", ans:2 }
       ]
     }
   ],
