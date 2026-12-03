@@ -1323,6 +1323,8 @@ const OPTS = {
   KAT: ["Einladen","Zusagen","Absagen","Begründung","Angebot machen","Verschiebung"],
   L10: ["gern","Überstunden","Einladung","Abend","leider"],
   POS: ["1","2","3","4","5","6"],
+  HW1: ["Um wie viel Uhr?","weil ich meiner Mutter im Haushalt helfen muss.","Super, bis Sonntag!"],
+  HW8: ["Uhr","Lust","weil","Einladung","leider","mitbringen","gern"],
   W7B: ["A · Dort gibt es viel Platz.","B · Sie sind nach Italien gefahren.","C · Er muss arbeiten.","D · Sein Auto ist kaputt.","E · Lisa liest gern.","F · Sie hat Geburtstag."]
 };
 
@@ -1610,6 +1612,79 @@ const GRAMMAR = [
         { type:"mc", q:"Absage", opts:["Leider kann ich nicht kommen.","Ja, gern!","…, weil ich eine Prüfung habe."], ans:0 },
         { type:"mc", q:"Begründung", opts:["Bis heute Abend!","Kommst du mit?","…, weil ich eine Prüfung habe."], ans:2 },
         { type:"mc", q:"Angebot", opts:["Kann ich etwas mitbringen?","Tut mir leid.","Ich freue mich."], ans:0 }
+      ]
+    },
+    /* ---------- W3 HW (Schoology homework, 15 questions) ---------- */
+    {
+      id: "hw1", title: "W3 HW · Ergänze den Dialog!", src: "W3 HW · Frage 1",
+      instr: "Hayah (A) und Renad (B) chatten. Wähle den passenden Satz für jede Lücke.",
+      items: [
+        { type:"gap", q:"○ Hayah: Hallo Renad! Hast du am Samstag Lust, ins Café zu gehen?\n● Renad: Hi Hayah! Leider kann ich nicht, ___", gaps:[{opts:"HW1", ans:["weil ich meiner Mutter im Haushalt helfen muss."]}], expl:"Absage + Grund mit weil (Verb muss am Ende)." },
+        { type:"gap", q:"○ Hayah: Schade! Und am Sonntag?\n● Renad: Ja, gerne! ___", gaps:[{opts:"HW1", ans:["Um wie viel Uhr?"]}] },
+        { type:"gap", q:"○ Hayah: Um 15 Uhr. Treffen wir uns im Café?\n● Renad: ___", gaps:[{opts:"HW1", ans:["Super, bis Sonntag!"]}] }
+      ]
+    },
+    {
+      id: "hw2", title: "W3 HW · Einladen, zusagen, absagen", src: "W3 HW · Fragen 2, 6, 7, 9, 10, 11, 14, 15",
+      instr: "Wähle die richtige Antwort.",
+      items: [
+        { type:"mc", q:"Dein Freund lädt dich ein. Du möchtest zusagen. A: „Wollen wir am Freitag ins Restaurant gehen?“ B: …", opts:["Ja, gerne! Ich habe großen Hunger.","Schade, das geht nicht.","Tut mir leid, ich habe keine Zeit."], ans:0 },
+        { type:"mc", q:"___ gehen wir in den Klub? – Am Sonntag um 8 Uhr.", opts:["Was","Wie","Wann"], ans:2, expl:"Die Antwort ist eine Zeit → Wann?" },
+        { type:"mc", q:"Welche Frage benutzen wir, wenn wir nach der Uhrzeit fragen möchten? (Which phrase asks for the time?)", opts:["Wo treffen wir uns?","Was bringst du mit?","Um wie viel Uhr beginnt es?"], ans:2 },
+        { type:"mc", q:"Du bist zu einer Party eingeladen und möchtest fragen, ob du etwas mitbringen sollst. Was sagst du?", opts:["Ich freue mich.","Kannst du das machen?","Soll ich etwas mitbringen?"], ans:2 },
+        { type:"mc", q:"Wie sagt man eine Einladung höflich ab? (How do you politely decline?)", opts:["Leider kann ich nicht. Vielleicht ein andermal?","Klar, ich komme mit.","Ja, gern!"], ans:0 },
+        { type:"mc", q:"Eyad kommt gern. Das bedeutet: …", opts:["Eyad sagt ab.","Eyad sagt zu."], ans:1 },
+        { type:"mc", q:"___ du Lust, ins Kino zu gehen?", opts:["Hat","Hast","Habt"], ans:1, expl:"du → hast" },
+        { type:"mc", q:"Du möchtest einen Freund zum Schwimmen einladen. Was sagst du?", opts:["Ich muss leider lernen.","Das ist eine gute Idee.","Hast du Lust, am Samstag schwimmen zu gehen?"], ans:2 }
+      ]
+    },
+    {
+      id: "hw5", title: "W3 HW · Lies den Chat und beantworte die Fragen!", src: "W3 HW · Frage 5",
+      instr: "Chat zwischen Karam und Fahad.",
+      reading: "Karam: Hi Fahad! Hast du am Freitag Lust, ins Schwimmbad zu gehen?\nFahad: Hallo Karam! Leider kann ich am Freitag nicht mitkommen, weil ich für meine Biologie-Prüfung lernen muss.\nKaram: Schade! Kein Problem. Und am Samstag? Da habe ich Zeit.\nFahad: Ja, gern! Samstag passt super. Treffen wir uns um 15 Uhr am Eingang?\nKaram: Perfekt, bis Samstag!",
+      items: [
+        { type:"tf", q:"1. Karam lädt Fahad ins Kino ein.", ans:"F", expl:"Nein – ins Schwimmbad." },
+        { type:"tf", q:"2. Fahad hat am Freitag keine Zeit.", ans:"R", expl:"Er muss für die Biologie-Prüfung lernen." },
+        { type:"mc", q:"3. Wann sagt Fahad zu?", opts:["am Freitag","am Samstag","am Sonntag"], ans:1 }
+      ]
+    },
+    {
+      id: "hw8", title: "W3 HW · Ergänze!", src: "W3 HW · Frage 8",
+      instr: "Wörter: Uhr · Lust · weil · Einladung · leider · mitbringen · gern",
+      items: [
+        { type:"gap", q:"Danke für die ___! Ich komme sehr gerne zu deiner Party.", gaps:[{opts:"HW8", ans:["Einladung"]}] },
+        { type:"gap", q:"Hast du ___, mit mir ins Museum zu gehen?", gaps:[{opts:"HW8", ans:["Lust"]}] },
+        { type:"gap", q:"Ich kann am Donnerstag ___ nicht kommen, ich habe Fußballtraining.", gaps:[{opts:"HW8", ans:["leider"]}] },
+        { type:"gap", q:"Um wie viel ___ treffen wir uns am Bahnhof?", gaps:[{opts:"HW8", ans:["Uhr"]}] },
+        { type:"gap", q:"Kommst du am Wochenende ___ ins Kino?", gaps:[{opts:"HW8", ans:["gern"]}] },
+        { type:"gap", q:"Ich kann nicht so lange bleiben, ___ ich morgen früh aufstehen muss.", gaps:[{opts:"HW8", ans:["weil"]}] },
+        { type:"gap", q:"Soll ich einen Salat ___?", gaps:[{opts:"HW8", ans:["mitbringen"]}] }
+      ]
+    },
+    {
+      id: "hw3", title: "W3 HW · Wortstellung mit weil", src: "W3 HW · Fragen 3, 12, 13",
+      instr: "Korrigiere und ordne die Sätze: Welcher Satz ist richtig? Tipp: Im weil-Satz steht das Verb am Ende. (Beispiel: Ich gehe nicht ins Kino, weil ich Deutsch lernen muss.)",
+      items: [
+        { type:"mc", q:"Korrigiere: Er lernt Deutsch, weil er will in Deutschland studieren.", opts:["…, weil er will in Deutschland studieren.","…, weil er in Deutschland studieren will.","…, weil will er in Deutschland studieren."], ans:1, expl:"Modalverb (will) am Ende." },
+        { type:"mc", q:"Korrigiere: Wir gehen nicht ins Kino, weil wir haben keine Zeit.", opts:["…, weil wir keine Zeit haben.","…, weil wir haben keine Zeit.","…, weil haben wir keine Zeit."], ans:0, expl:"Verb (haben) am Ende." },
+        { type:"mc", q:"Korrigiere: Sie kauft ein Fahrrad, weil sie möchte sportlich sein.", opts:["…, weil sie möchte sportlich sein.","…, weil sie sportlich möchte sein.","…, weil sie sportlich sein möchte."], ans:2, expl:"Modalverb (möchte) ganz am Ende, Infinitiv davor." },
+        { type:"mc", q:"Wähle den richtigen Satz aus!", opts:["Ich bleibe heute zu Hause, weil bin ich krank.","Ich bleibe heute zu Hause, weil ich bin krank.","Ich bleibe heute zu Hause, weil ich krank bin."], ans:2, expl:"Verb (bin) am Ende." },
+        { type:"mc", q:"Ordne: nicht / kommen / Ich / kann / leider / .", opts:["Ich leider kann nicht kommen.","Ich kann leider nicht kommen.","Ich kann nicht kommen leider."], ans:1, expl:"Hauptsatz: Verb (kann) auf Position 2, Infinitiv (kommen) am Ende." },
+        { type:"mc", q:"Ordne: kommen / nicht / Ich / kann / , weil / muss / ich / arbeiten / .", opts:["Ich kann nicht kommen, weil ich muss arbeiten.","Ich kann nicht kommen, weil ich arbeiten muss.","Ich kann nicht kommen, weil muss ich arbeiten."], ans:1, expl:"Im weil-Satz: muss am Ende." },
+        { type:"mc", q:"Ordne: beginnt / Wann / das / Konzert / ?", opts:["Wann das Konzert beginnt?","Wann beginnt Konzert das?","Wann beginnt das Konzert?"], ans:2, expl:"W-Frage: Fragewort, dann Verb." },
+        { type:"mc", q:"Ordne: etwas / mitbringen / soll / ich / Was / ?", opts:["Was soll ich etwas mitbringen?","Was ich soll etwas mitbringen?","Was soll ich mitbringen etwas?"], ans:0, expl:"Fragewort – Verb (soll) – Subjekt – … – Infinitiv am Ende. Natürlicher klingt: „Was soll ich mitbringen?“ oder „Soll ich etwas mitbringen?“" }
+      ]
+    },
+    {
+      id: "hw4", title: "W3 HW · Übersetzung (Translation)", src: "W3 HW · Frage 4",
+      instr: "Lies den Chat zwischen Mayan und Karma. Welche englische Übersetzung ist richtig?",
+      items: [
+        { type:"mc", q:"Mayan: Hallo Karma! Ich gehe am Freitag auf ein Konzert. Hast du Lust mitzukommen?", opts:["Hello Karma! I went to a concert on Friday. Did you like it?","Hello Karma! I'm going to a concert on Friday. Do you want to come along?","Hello Karma! I'm going to a concert on Saturday. Do you have time?"], ans:1 },
+        { type:"mc", q:"Karma: Oh, das klingt super! Um wie viel Uhr geht es los?", opts:["Oh, that sounds great! What time does it start?","Oh, that's too bad! Where does it start?","Oh, that sounds great! How long does it last?"], ans:0 },
+        { type:"mc", q:"Mayan: Es beginnt um 19 Uhr. Wir treffen uns um 18:30 Uhr am Eingang.", opts:["It starts at 9 p.m. We'll meet at 8:30 at the station.","It ends at 7 p.m. We'll meet at 6:30 p.m. at the exit.","It starts at 7 p.m. We'll meet at 6:30 p.m. at the entrance."], ans:2 },
+        { type:"mc", q:"Karma: Leider kann ich nicht so früh kommen, weil ich bis 18 Uhr Basketball spiele.", opts:["Unfortunately I can't come that early because I'm playing basketball until 6 p.m.","Unfortunately I can't come that late because I'm playing football until 8 p.m.","Luckily I can come early because I'm not playing basketball."], ans:0 },
+        { type:"mc", q:"Mayan: Kein Problem. Komm einfach, wenn du fertig bist.", opts:["That's a problem. Don't come if you're tired.","No problem. Just come when you're finished.","No problem. Come early, then you're ready."], ans:1 },
+        { type:"mc", q:"Karma: Okay, ich freue mich!", opts:["Okay, I'm sorry!","Okay, I'm free!","Okay, I'm looking forward to it!"], ans:2 }
       ]
     }
   ],
