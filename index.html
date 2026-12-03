@@ -193,6 +193,18 @@ body{background:#16293a;font-family:var(--h-body)}
 #learnApp .ig{display:flex;flex-direction:column;gap:26px}
 #learnApp .ig .en{color:var(--muted);font-weight:700;font-size:.85rem;font-family:var(--body)}
 #learnApp .ig-h{font-size:1.35rem;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#learnApp .ig-video{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:20px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px}
+#learnApp .ig-video video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+#learnApp .ig-video h3{font-size:1.3rem;margin-bottom:8px}
+#learnApp .ig-video p{margin:0 0 10px}
+#learnApp .ig-vsteps{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#learnApp .ig-vsteps li{border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:600}
+#learnApp .ig-vsteps li b{font-family:var(--display);margin-right:4px}
+#learnApp .ig-vsteps li:nth-child(1){border-color:#f0b400}
+#learnApp .ig-vsteps li:nth-child(2){border-color:var(--ok)}
+#learnApp .ig-vsteps li:nth-child(3){border-color:var(--bad)}
+#learnApp .ig-vsteps li:nth-child(4){border-color:#2f6fe4}
+@media (max-width:640px){#learnApp .ig-video{grid-template-columns:1fr} #learnApp .ig-video video{max-width:300px;margin:0 auto}}
 #learnApp .ig-goals{background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px}
 #learnApp .ig-goals h3{font-size:1.3rem;margin-bottom:12px}
 #learnApp .ig-goals .en{color:#c9d2ea}
@@ -1388,6 +1400,15 @@ const GRAMMAR = [
   color: "#d9480f",
   learn: `
   <div class="ig">
+    <section class="ig-video">
+      <video id="vid" src="videos/gram3.mp4" controls playsinline preload="metadata" aria-label="Video: Einladungen und Verabredungen"></video>
+      <div>
+        <h3>🎬 Video zur Lektion <span class="en">Watch first</span></h3>
+        <p>In 84 Sekunden: <b>einladen</b> → <b>zusagen</b> → <b>absagen</b> → <b>Grund mit „weil“</b>, dann der Chat von Mia und Jonas.</p>
+        <ol class="ig-vsteps"><li><b>Invite</b> einladen</li><li><b>Accept</b> zusagen</li><li><b>Decline</b> absagen</li><li><b>Reason</b> weil = because</li></ol>
+        <p class="hint">Am Ende kommt eine Testfrage – die Lösung findest du im Quiz (Die weil-Regel).</p>
+      </div>
+    </section>
     <section class="ig-goals">
       <h3>🎯 Heute lernst du … <span class="en">Success criteria</span></h3>
       <ol>
@@ -1557,7 +1578,8 @@ const GRAMMAR = [
         { type:"mc", q:"Was steht vor „weil“?", opts:["ein Punkt","ein Komma","nichts"], ans:1 },
         { type:"mc", q:"Wo steht das konjugierte Verb im weil-Satz?", opts:["direkt nach „weil“","an Position 2","ganz am Ende"], ans:2 },
         { type:"mc", q:"Ich komme gern mit, …", opts:["weil der Film ist interessant.","weil der Film interessant ist.","weil ist der Film interessant."], ans:1, expl:"Verb (ist) am Ende." },
-        { type:"mc", q:"Ich bleibe zu Hause, …", opts:["weil ich lernen muss.","weil ich muss lernen.","weil muss ich lernen."], ans:0, expl:"Modalverb (muss) ganz am Ende." }
+        { type:"mc", q:"Ich bleibe zu Hause, …", opts:["weil ich lernen muss.","weil ich muss lernen.","weil muss ich lernen."], ans:0, expl:"Modalverb (muss) ganz am Ende." },
+        { type:"mc", q:"Aus dem Video – Test yourself: Was ist richtig?", opts:["A · Ich kann nicht, weil ich muss lernen.","B · Ich kann nicht, weil ich lernen muss.","C · Ich kann nicht weil, ich lernen muss."], ans:1, expl:"B: Komma vor „weil“, Verb (muss) am Ende." }
       ]
     },
     {
@@ -2641,6 +2663,7 @@ document.addEventListener("change", e => {
 /* ---------- routing (#akt1-quiz etc.) ---------- */
 function switchTab(k){
   vStop();
+  document.querySelectorAll("#app video").forEach(v => { try{ v.pause(); }catch(e){} });
   S.tab = k;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === k));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + k));
