@@ -193,6 +193,14 @@ body{background:#16293a;font-family:var(--h-body)}
 #learnApp .ig{display:flex;flex-direction:column;gap:26px}
 #learnApp .ig .en{color:var(--muted);font-weight:700;font-size:.85rem;font-family:var(--body)}
 #learnApp .ig-h{font-size:1.35rem;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#learnApp :is(.ig-goals li,.ig-node,.ig-card,.ig-rule,.ig-cmp > div,.ig-chat .msg,.ig-reg,.ig-steps li){position:relative;padding-right:46px;transition:box-shadow .15s}
+#learnApp .igsay{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+#learnApp .igsay:hover{background:var(--accent);color:#fff}
+#learnApp .ig .speaking > .igsay{color:#fff}
+#learnApp .igsay:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#learnApp .ig .speaking{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent)}
+#learnApp .ig .speaking > .igsay{background:var(--accent);border-color:var(--accent)}
+#learnApp .ig-chat .msg .igsay{width:26px;height:26px;font-size:.8rem;top:6px;right:6px}
 #learnApp .ig-video{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:20px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px}
 #learnApp .ig-video video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
 #learnApp .ig-video h3{font-size:1.3rem;margin-bottom:8px}
@@ -1453,7 +1461,7 @@ const GRAMMAR = [
 
     <section>
       <h3 class="ig-h">3 · Grammatik: Begründen mit „weil“ <span class="en">Giving reasons with „weil“ (= because)</span></h3>
-      <div class="ig-rule">
+      <div class="ig-rule" data-say="Ich kann nicht kommen, weil ich Training habe. Vor weil steht ein Komma. Nach weil kommt zuerst das Subjekt. Das konjugierte Verb geht ganz ans Ende.">
         <div class="ig-bricks" aria-label="Hauptsatz, Komma, weil, Subjekt, Rest, Verb am Ende">
           <span class="br main">Ich kann nicht kommen</span><span class="br comma">,</span><span class="br weil">weil</span><span class="br subj">ich</span><span class="br rest">Training</span><span class="br verb">habe.</span>
         </div>
@@ -2287,6 +2295,7 @@ function render(){
     <section class="panel ${S.tab==="quiz"?"on":""}" id="p-quiz">${quizHTML(u)}</section>
     <section class="panel ${S.tab==="test"?"on":""}" id="p-test">${examHTML(u)}</section>`;
   if (!u.gram) renderVocab(u);
+  if (u.learn) addCardSay();
   { const r = store.get("sayRate", null); if (r && $("#sayrate")) $("#sayrate").value = r; }
   restorePractice(u);
   if (!u.gram) setupVideo(u);
@@ -2441,7 +2450,7 @@ function vStatus(t){ const el = $("#saystatus"); if (el) el.textContent = t || "
 function vStop(){
   VT.token++;
   try{ if (window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
-  document.querySelectorAll("#learnApp .vc.speaking").forEach(c => c.classList.remove("speaking"));
+  document.querySelectorAll("#learnApp .speaking").forEach(c => c.classList.remove("speaking"));
   vStatus("");
 }
 window.__vStop = vStop;
@@ -2463,14 +2472,14 @@ async function vPlay(items){
   const queue = [];
   items.forEach(it => {
     queue.push({card: it.card, text: vClean(it.de), lang: "de"});
-    if (S.sayEn && (enV || !haveVoices)) queue.push({card: it.card, text: vClean(it.en), lang: "en"});
+    if (S.sayEn && it.en && (enV || !haveVoices)) queue.push({card: it.card, text: vClean(it.en), lang: "en"});
   });
   let i = 0;
   const next = () => {
     if (t !== VT.token) return;
-    if (i >= queue.length){ document.querySelectorAll("#learnApp .vc.speaking").forEach(c => c.classList.remove("speaking")); vStatus(""); return; }
+    if (i >= queue.length){ document.querySelectorAll("#learnApp .speaking").forEach(c => c.classList.remove("speaking")); vStatus(""); return; }
     const q = queue[i++];
-    document.querySelectorAll("#learnApp .vc.speaking").forEach(c => { if (c !== q.card) c.classList.remove("speaking"); });
+    document.querySelectorAll("#learnApp .speaking").forEach(c => { if (c !== q.card) c.classList.remove("speaking"); });
     q.card.classList.add("speaking");
     if (items.length > 1 && q.lang === "de"){ q.card.scrollIntoView({block:"nearest", behavior:"smooth"}); vStatus(`liest vor … ${items.findIndex(x => x.card === q.card) + 1} / ${items.length}`); }
     const u = new SpeechSynthesisUtterance(q.text);
@@ -2486,6 +2495,28 @@ async function vPlay(items){
   next();
 }
 function cardItems(scope){ return [...scope.querySelectorAll(".vc")].map(c => ({card: c, de: c.dataset.de, en: c.dataset.en})); }
+
+/* Lernen infographic: a 🔊 button on every card reads its German text (and the English line, if "Englisch auch vorlesen" is on) */
+const IG_CARDS = ".ig-goals li, .ig-node, .ig-card, .ig-rule, .ig-cmp > div, .ig-chat .msg, .ig-reg, .ig-steps li";
+function igText(card, en){
+  if (!en && card.dataset.say) return card.dataset.say;
+  const c = card.cloneNode(true);
+  c.querySelectorAll(".igsay, .ig-ic, .ig-labels, em").forEach(x => x.remove());
+  if (en) return [...c.querySelectorAll("small, .en")].map(x => x.textContent.trim()).join(". ");
+  c.querySelectorAll("small, .en").forEach(x => x.remove());
+  c.querySelectorAll("b").forEach(x => x.append(". "));            // pause after card titles
+  c.querySelectorAll("li, p, i, div").forEach(x => x.append(" "));  // keep words of separate blocks apart
+  return c.textContent.replace(/[\p{Extended_Pictographic}️‍]/gu, "").replace(/[…+]/g, "")
+    .replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.?!:])/g, "$1").replace(/([.!?:])(\s*[,.])+/g, "$1").trim();
+}
+function addCardSay(){
+  document.querySelectorAll("#p-lernen").forEach(p => {
+    p.querySelectorAll(IG_CARDS).forEach(c =>
+      c.insertAdjacentHTML("afterbegin", `<button type="button" class="igsay" data-igsay="1" aria-label="Vorlesen" title="Vorlesen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`));
+    // vStatus() writes here (e.g. "no German voice on this device")
+    p.insertAdjacentHTML("afterbegin", `<p class="hint igstatus">🔊 Tippe auf den Lautsprecher bei einer Karte zum Vorlesen (noch einmal tippen = Stopp). <b id="saystatus" aria-live="polite"></b></p>`);
+  });
+}
 
 /* ---------- practice quiz ---------- */
 function quizHTML(u){
@@ -2601,6 +2632,7 @@ document.addEventListener("click", e => {
   if (t.dataset.jump){ e.preventDefault(); document.getElementById(t.dataset.jump).scrollIntoView({block:"start"}); return; }
   if (t.dataset.say){ const c = t.closest(".vc"); vPlay([{card: c, de: c.dataset.de, en: c.dataset.en}]); return; }
   if (t.dataset.saystop){ vStop(); return; }
+  if (t.dataset.igsay){ const c = t.parentElement; if (c.classList.contains("speaking")) { vStop(); return; } vPlay([{card: c, de: igText(c, false), en: igText(c, true)}]); return; }
   if (t.dataset.sayall){
     const box = $("#vocabsheets");
     const scope = t.dataset.sayall === "all" ? box : t.closest(".sheet");
