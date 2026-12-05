@@ -279,6 +279,15 @@ body{background:#16293a;font-family:var(--h-body)}
 #learnApp .ig-reg{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
 #learnApp .ig-reg p{margin:2px 0 10px}
 #learnApp .ig-reg small{color:var(--muted)}
+#learnApp .ig-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+#learnApp .ig-tbl th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding:4px 8px;border-bottom:2px solid var(--line)}
+#learnApp .ig-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#learnApp .ig-tbl td:first-child{font-weight:800}
+#learnApp .ig-err td:first-child{color:var(--bad);font-weight:600;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+#learnApp .ig-err td:nth-child(2){color:var(--ok);font-weight:800}
+#learnApp .ig-err td:last-child{color:var(--muted);font-weight:700}
+#learnApp .ig-card mark{color:var(--ink)}
+@media (max-width:640px){#learnApp .ig-err tr{display:grid} #learnApp .ig-err th{display:none} #learnApp .ig-err td{border:0;padding:2px 0} #learnApp .ig-err tr{border-bottom:1px solid var(--line);padding:6px 0}}
 #learnApp .ig-steps ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 #learnApp .ig-steps li{counter-increment:s;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px 12px 50px;position:relative}
 #learnApp .ig-steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
@@ -1354,6 +1363,14 @@ const OPTS = {
   HW1: ["Um wie viel Uhr?","weil ich meiner Mutter im Haushalt helfen muss.","Super, bis Sonntag!"],
   HW8: ["Uhr","Lust","weil","Einladung","leider","mitbringen","gern"],
   POS10: ["1","2","3","4","5","6","7","8","9","10"],
+  POS4: ["1","2","3","4"],
+  POS7: ["1","2","3","4","5","6","7"],
+  SGE: ["I'm sorry.","Maybe another time?","That sounds great!","Can I bring something?","I'm looking forward to it."],
+  SGR: ["A · Ja, gern! Um wie viel Uhr?","B · Das ist aber schade. Was ist denn los?","C · Kein Problem. Komm einfach, wenn du fertig bist.","D · Ja, bring bitte einen Salat mit."],
+  SG2: ["gern","Lust","weil","Uhr","Einladung"],
+  M1: ["Einladung","leider","Lust","mitbringen","weil"],
+  M1K: ["Absage","Angebot","Zusage","Verschiebung"],
+  M2: ["gern","Idee","Uhr","mitbringen","Schade"],
   W2E: ["thanks for the invitation","I come gladly.","Unfortunately, I can't come.","I have overtime.","See you later!","See you this evening!","I have to work."],
   W2D: ["Hast du am Samstag Zeit?","Hast du auch Lust?","Und um wie viel Uhr geht es los?","Kann ich Dana mitbringen?","Einverstanden, bis Samstag!","Ich komme gleich."],
   KAT2: ["Zusage","Verschiebung","Absage","Begründung","Angebot"],
@@ -1547,6 +1564,101 @@ const GRAMMAR = [
       </ol>
     </section>
 
+    <section>
+      <h3 class="ig-h">6 · weil: Sonderfälle <span class="en">Special cases – and how to build the sentence</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card"><b>🧱 In 4 Schritten</b><p>1 Hauptsatz: Ich kann nicht kommen · 2 Komma + weil · 3 Subjekt und der Rest · 4 Verb ans Ende: …, weil ich Überstunden <mark>habe</mark>.</p><small>Main clause, comma + weil, subject, verb last.</small></div>
+        <div class="ig-card"><b>✂️ Trennbares Verb</b><p>…, weil er seine Freunde <mark>einlädt</mark>.</p><small>In the weil clause the separable verb stays joined at the end.</small></div>
+        <div class="ig-card"><b>✂️ + Modalverb</b><p>…, weil er sie zum Essen einladen <mark>möchte</mark>.</p><small>Infinitive, then the modal verb last.</small></div>
+        <div class="ig-card"><b>sein</b><p>…, weil ich krank <mark>bin</mark>.</p><small>sein goes last too.</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">7 · Trennbare Verben <span class="en">Separable verbs</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card c-offer"><b>Im Hauptsatz</b><p>Ufuk <mark>lädt</mark> seine Freunde <mark>ein</mark>. · Ich <mark>sage</mark> ab. · Kommst du <mark>mit</mark>?</p><small>The prefix goes to the end of a main clause.</small></div>
+        <div class="ig-card c-why"><b>Diese Verben sind trennbar</b><p>einladen (er lädt ein) · zusagen · absagen · mitbringen · mitkommen · vorschlagen</p><small>to invite · to accept · to decline · to bring along · to come along · to suggest</small></div>
+        <div class="ig-card c-no"><b>❌ Typischer Fehler</b><p>Er lädt ein seine Freunde. → Er lädt seine Freunde ein.</p><small>Don't drop or move the prefix: "ein" goes to the end.</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">8 · Noch mehr Redemittel <span class="en">More useful phrases</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card c-yes"><b>✅ Zusagen</b><p>Das ist eine gute Idee! · Einverstanden. · Oh ja, gern.</p><small>That's a good idea! · Agreed. · Oh yes, gladly.</small></div>
+        <div class="ig-card c-no"><b>❌ Absagen</b><p>Schade, da geht es leider nicht. · Ich möchte gern, aber … · Ich kann leider nicht kommen. Es tut mir leid.</p><small>Too bad, that doesn't work. · I'd like to, but … · I'm sorry.</small></div>
+        <div class="ig-card c-offer"><b>❓ Nachfragen</b><p>Um wie viel Uhr geht es los? · Wann treffen wir uns? · Wo treffen wir uns? · Soll ich etwas mitbringen?</p><small>What time does it start? · When / where do we meet? · Should I bring something?</small></div>
+        <div class="ig-card c-later"><b>👋 Abschied</b><p>Bis später! · Bis heute Abend! · Bis Samstag! · Bis dann!</p><small>See you later! · See you tonight! · See you on Saturday! · See you then!</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">9 · Fragewörter und Verbformen <span class="en">Question words and verb forms</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card"><b>Fragewörter</b>
+          <table class="ig-tbl"><tr><th>Wort</th><th>fragt nach</th><th>Beispiel</th></tr>
+          <tr><td>Wann?</td><td>when</td><td>Wann gehen wir in den Klub? – Am Sonntag um 8 Uhr.</td></tr>
+          <tr><td>Um wie viel Uhr?</td><td>what time</td><td>Um wie viel Uhr beginnt es?</td></tr>
+          <tr><td>Wo?</td><td>where</td><td>Wo treffen wir uns?</td></tr>
+          <tr><td>Was?</td><td>what</td><td>Was bringst du mit?</td></tr>
+          <tr><td>Wie?</td><td>how</td><td>Wie geht es dir?</td></tr></table></div>
+        <div class="ig-card"><b>Verbformen</b>
+          <table class="ig-tbl"><tr><th></th><th>haben</th><th>können</th><th>müssen</th></tr>
+          <tr><td>ich</td><td>habe</td><td>kann</td><td>muss</td></tr>
+          <tr><td>du</td><td><mark>hast</mark></td><td>kannst</td><td>musst</td></tr>
+          <tr><td>er / sie</td><td>hat</td><td>kann</td><td>muss</td></tr></table>
+          <small>Hast du Lust …? – du hast (nicht: hat, habt). ihr habt.</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">10 · Satzmuster <span class="en">Sentence patterns</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card"><b>Hast du Lust, … zu + Infinitiv?</b><p>Hast du Lust, ins Kino <mark>zu gehen</mark>?</p><small>zu + infinitive at the end.</small></div>
+        <div class="ig-card"><b>Wollen wir … + Infinitiv?</b><p>Wollen wir am Samstag ins Kino <mark>gehen</mark>?</p><small>Infinitive at the end.</small></div>
+        <div class="ig-card"><b>sich treffen</b><p>Wo treffen wir <mark>uns</mark>? · Wir können <mark>uns</mark> vor dem Kino treffen.</p><small>Not: Wo wollen wir treffen? – "uns" is needed.</small></div>
+        <div class="ig-card"><b>Fragewort + Verb</b><p>Um wie viel Uhr <mark>beginnt</mark> das Konzert?</p><small>After a question word the verb is second.</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">11 · Wörter, Orte und Zeiten <span class="en">Vocabulary, places and times</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card"><b>Wortschatz</b><p>die Einladung · einladen · zusagen · absagen · vorschlagen · das Angebot · die Verschiebung · die Begründung · die Zusage · die Absage · leider · gern(e) · Schade! · die Überstunden · die Uhr</p><small>invitation · to invite · to accept · to decline · to suggest · offer · postponement · reason · acceptance · refusal · unfortunately · gladly · Too bad! · overtime · clock / o'clock</small></div>
+        <div class="ig-card"><b>Orte</b><p>ins Kino · ins Schwimmbad · ins Museum · ins Café · ins Restaurant · in den Park · in den Klub · auf ein Konzert · zum See · ein Picknick machen · eine Radtour machen</p><small>cinema · swimming pool · museum · café · restaurant · park · club · to a concert · to the lake · have a picnic · go on a bike tour</small></div>
+        <div class="ig-card"><b>Zeiten</b><p>am Samstag · am Wochenende · um 18 Uhr · heute Abend · morgen Abend · nachmittags · ein bisschen später · Vielleicht ein andermal?</p><small>on Saturday · at the weekend · at 6 p.m. · tonight · tomorrow evening · in the afternoon · a little later · Maybe another time?</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">12 · Lesen und Schreiben <span class="en">Reading tips and writing a reply</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card c-yes"><b>🔎 Signalwörter</b><p>Zusage: Ja, gern · klar · super · einverstanden. Absage: leider · Schade · Tut mir leid.</p><small>In a chat find: who invites whom to what? Accept or decline? Which reason?</small></div>
+        <div class="ig-card c-offer"><b>✍️ Antwort in 5 Schritten</b><p>1 Danke für die Einladung! / Das klingt super! · 2 Ja, gern! / Leider kann ich nicht. · 3 …, weil ich lernen muss. · 4 Um wie viel Uhr geht es los? Kann ich etwas mitbringen? · 5 Bis Samstag!</p><small>React · accept or decline · reason · details or offer · goodbye.</small></div>
+        <div class="ig-card c-no"><b>Beispiel: Absage</b><p>Hallo Mayan! Danke für die Einladung. Leider kann ich am Freitag nicht kommen, weil ich für die Prüfung lernen muss. Schade! Geht es auch am Samstag? Bis bald!</p></div>
+        <div class="ig-card c-yes"><b>Beispiel: Zusage</b><p>Hi Ben! Das ist eine gute Idee. Um wie viel Uhr geht es los? Kann ich etwas mitbringen? Bis Samstag!</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">13 · Typische Fehler <span class="en">Mistakes to avoid</span></h3>
+      <div class="ig-card">
+        <b>❌ Falsch → ✅ Richtig</b>
+        <table class="ig-tbl ig-err"><tr><th>Falsch</th><th>Richtig</th><th>Warum</th></tr>
+        <tr><td>Ich kann nicht kommen weil ich Training habe.</td><td>Ich kann nicht kommen, weil ich Training habe.</td><td>Komma vor weil</td></tr>
+        <tr><td>…, weil ich muss lernen.</td><td>…, weil ich lernen muss.</td><td>Verb am Ende</td></tr>
+        <tr><td>…, weil er hat Adam nicht lange gesehen.</td><td>…, weil er Adam nicht lange gesehen hat.</td><td>Hilfsverb am Ende</td></tr>
+        <tr><td>…, weil dort es viel Platz gibt.</td><td>…, weil es dort viel Platz gibt.</td><td>Subjekt direkt nach weil</td></tr>
+        <tr><td>Habt du Lust?</td><td>Hast du Lust?</td><td>du hast, ihr habt</td></tr>
+        <tr><td>Wo wollen wir treffen?</td><td>Wo wollen wir uns treffen?</td><td>sich treffen</td></tr>
+        <tr><td>…, weil sie ihren opa besucht.</td><td>…, weil sie ihren Opa besucht.</td><td>Nomen groß: Opa, Vater, Essen, Prüfung</td></tr>
+        <tr><td>…, weil er seine vatar besicht.</td><td>…, weil er seinen Vater besucht.</td><td>seinen Vater (Akkusativ), Rechtschreibung</td></tr>
+        <tr><td>…, weil ich eine Prüfungen habe.</td><td>…, weil ich eine Prüfung habe.</td><td>eine Prüfung = Singular</td></tr></table>
+        <small>Write a full sentence when a sentence is asked for. Don't mix up Wann (when), Wo (where), Was (what) and Wie (how).</small>
+      </div>
+    </section>
+
     <div class="actions"><button type="button" class="btn" data-tab="quiz">Jetzt üben: Quiz →</button></div>
     <p class="hint">Mehr Übungen zum Thema: <a href="#gram1-quiz">Lektion 1 (Übung 5b)</a> · <a href="#gram2-quiz">Lektion 2 (Übungen 6, 7b, 7c – weil)</a></p>
   </div>`,
@@ -1705,7 +1817,7 @@ const GRAMMAR = [
         { type:"mc", q:"Ordne: nicht / kommen / Ich / kann / leider / .", opts:["Ich leider kann nicht kommen.","Ich kann leider nicht kommen.","Ich kann nicht kommen leider."], ans:1, expl:"Hauptsatz: Verb (kann) auf Position 2, Infinitiv (kommen) am Ende." },
         { type:"mc", q:"Ordne: kommen / nicht / Ich / kann / , weil / muss / ich / arbeiten / .", opts:["Ich kann nicht kommen, weil ich muss arbeiten.","Ich kann nicht kommen, weil ich arbeiten muss.","Ich kann nicht kommen, weil muss ich arbeiten."], ans:1, expl:"Im weil-Satz: muss am Ende." },
         { type:"mc", q:"Ordne: beginnt / Wann / das / Konzert / ?", opts:["Wann das Konzert beginnt?","Wann beginnt Konzert das?","Wann beginnt das Konzert?"], ans:2, expl:"W-Frage: Fragewort, dann Verb." },
-        { type:"mc", q:"Ordne: etwas / mitbringen / soll / ich / Was / ?", opts:["Was soll ich etwas mitbringen?","Was ich soll etwas mitbringen?","Was soll ich mitbringen etwas?"], ans:0, expl:"Fragewort – Verb (soll) – Subjekt – … – Infinitiv am Ende. Natürlicher klingt: „Was soll ich mitbringen?“ oder „Soll ich etwas mitbringen?“" }
+        { type:"mc", q:"Ordne: etwas / mitbringen / soll / ich / Was / ?", opts:["Was ich soll mitbringen?","Was soll ich mitbringen?","Was soll mitbringen ich?"], ans:1, expl:"„Was“ und „etwas“ passen nicht zusammen in einen Satz. Das rote „Was“ steht am Anfang: Was soll ich mitbringen? (Ohne Was: Soll ich etwas mitbringen?) Fragewort – Verb (soll) – Subjekt – Infinitiv am Ende." }
       ]
     },
     {
@@ -1786,12 +1898,168 @@ const GRAMMAR = [
         { type:"mc", q:"Nachricht: „Ich komme erst um 9 Uhr, muss arbeiten. Ist das auch okay?“", opts:"W2R", ans:1 },
         { type:"mc", q:"Nachricht: „Ich kann leider nicht kommen.“", opts:"W2R", ans:2 }
       ]
+    },
+    /* ---------- Study Guide „German Quiz 1“ (practice + 2 mock quizzes) ---------- */
+    {
+      id: "sg1", title: "Study Guide · Bedeutungen, Kategorien und Antworten", src: "Study Guide · 12.1",
+      instr: "Was bedeutet der Satz? Welche Kategorie ist das? Welche Antwort passt zu der Nachricht?",
+      items: [
+        { type:"mc", q:"„Das klingt super!“", opts:"SGE", ans:2 },
+        { type:"mc", q:"„Vielleicht ein andermal?“", opts:"SGE", ans:1 },
+        { type:"mc", q:"„Tut mir leid.“", opts:"SGE", ans:0 },
+        { type:"mc", q:"„Ich freue mich.“", opts:"SGE", ans:4 },
+        { type:"mc", q:"„Kann ich etwas mitbringen?“", opts:"SGE", ans:3 },
+        { type:"mc", q:"Kategorie: „Gern, ich komme mit!“", opts:"KAT2", ans:0 },
+        { type:"mc", q:"Kategorie: „Geht es auch ein bisschen später?“", opts:"KAT2", ans:1 },
+        { type:"mc", q:"Kategorie: „…, weil ich krank bin.“", opts:"KAT2", ans:3 },
+        { type:"mc", q:"Kategorie: „Leider kann ich nicht kommen.“", opts:"KAT2", ans:2 },
+        { type:"mc", q:"Kategorie: „Soll ich einen Kuchen mitbringen?“", opts:"KAT2", ans:4 },
+        { type:"mc", q:"Nachricht: „Hast du am Samstag Lust, ins Kino zu gehen?“", opts:"SGR", ans:0 },
+        { type:"mc", q:"Nachricht: „Ich kann leider nicht kommen.“", opts:"SGR", ans:1 },
+        { type:"mc", q:"Nachricht: „Ich komme erst um 9 Uhr. Ist das okay?“", opts:"SGR", ans:2 },
+        { type:"mc", q:"Nachricht: „Kann ich etwas mitbringen?“", opts:"SGR", ans:3 }
+      ]
+    },
+    {
+      id: "sg2", title: "Study Guide · Lücken und Chat", src: "Study Guide · 12.2, 12.3",
+      instr: "Wörter für 1–5: gern · Lust · weil · Uhr · Einladung. Dann lies den Chat von Lena und Tom.",
+      reading: "Lena: Hi Tom! Hast du am Sonntag Lust, ins Museum zu gehen?\nTom: Leider nicht, ich muss für die Prüfung lernen.\nLena: Schade! Und am Montag?\nTom: Ja, gern! Um 16 Uhr?\nLena: Super, bis Montag!",
+      items: [
+        { type:"gap", q:"Danke für die ___!", gaps:[{opts:"SG2", ans:["Einladung"]}] },
+        { type:"gap", q:"Hast du ___, ins Kino zu gehen?", gaps:[{opts:"SG2", ans:["Lust"]}] },
+        { type:"gap", q:"Um wie viel ___ geht es los?", gaps:[{opts:"SG2", ans:["Uhr"]}] },
+        { type:"gap", q:"Ich komme nicht, ___ ich krank bin.", gaps:[{opts:"SG2", ans:["weil"]}] },
+        { type:"gap", q:"Ja, ___! Ich komme mit.", gaps:[{opts:"SG2", ans:["gern"]}] },
+        { type:"tf", q:"Chat: Tom sagt für Sonntag zu.", ans:"F", expl:"„Leider nicht“ = Absage." },
+        { type:"tf", q:"Chat: Tom muss lernen.", ans:"R" },
+        { type:"mc", q:"Chat: Wann sagt Tom zu?", opts:["Am Sonntag","Am Montag","Am Samstag"], ans:1 }
+      ]
+    },
+    {
+      id: "sg3", title: "Study Guide · Multiple Choice", src: "Study Guide · 12.4",
+      instr: "Tipp: höflich absagen → leider / tut mir leid. Zusagen → gern, klar, super, gute Idee.",
+      items: [
+        { type:"mc", q:"Sara sagt: „Leider kann ich nicht.“ Das bedeutet:", opts:["Sara sagt zu.","Sara sagt ab."], ans:1 },
+        { type:"mc", q:"Welcher Satz ist richtig?", opts:["Ich komme nicht, weil ich habe Training.","Ich komme nicht, weil ich Training habe.","Ich komme nicht, weil habe ich Training."], ans:1 },
+        { type:"mc", q:"___ du Lust, mit mir ins Café zu gehen?", opts:["Habt","Hat","Hast"], ans:2, expl:"du hast · ihr habt · er hat" },
+        { type:"mc", q:"Wie fragst du nach dem Treffpunkt?", opts:["Wo treffen wir uns?","Um wie viel Uhr?","Was bringst du mit?"], ans:0 },
+        { type:"mc", q:"___ gehen wir ins Kino? – Am Freitag um 7 Uhr.", opts:["Wann","Was","Wo"], ans:0 }
+      ]
+    },
+    {
+      id: "sg4", title: "Study Guide · Sätze korrigieren und ordnen", src: "Study Guide · 6A, 12.5, 12.6, 12.9",
+      instr: "Welcher Satz ist richtig? Tipp: Unterstreiche das Verb nach weil und stell es ganz ans Ende. Bei Wortsalat: Das Wort mit großem Buchstaben steht am Anfang.",
+      items: [
+        { type:"mc", q:"Korrigiere: Ich komme nicht, weil ich muss arbeiten.", opts:["…, weil ich arbeiten muss.","…, weil ich muss arbeiten.","…, weil muss ich arbeiten."], ans:0 },
+        { type:"mc", q:"Korrigiere: Er bleibt zu Hause, weil er ist krank.", opts:["…, weil ist er krank.","…, weil er krank ist.","…, weil er ist krank."], ans:1 },
+        { type:"mc", q:"Korrigiere: Wir kommen nicht, weil wir müssen lernen.", opts:["…, weil wir lernen müssen.","…, weil müssen wir lernen.","…, weil wir müssen lernen."], ans:0 },
+        { type:"mc", q:"Korrigiere: Sie ist traurig, weil sie hat keine Zeit.", opts:["…, weil sie hat keine Zeit.","…, weil hat sie keine Zeit.","…, weil sie keine Zeit hat."], ans:2 },
+        { type:"mc", q:"Korrigiere: Ich lerne Deutsch, weil ich möchte in Deutschland arbeiten.", opts:["…, weil ich möchte arbeiten in Deutschland.","…, weil ich in Deutschland arbeiten möchte.","…, weil ich in Deutschland möchte arbeiten."], ans:1 },
+        { type:"mc", q:"Ordne: treffen / uns / Wo / wir / ?", opts:["Wo wir uns treffen?","Wo treffen wir uns?","Wo treffen uns wir?"], ans:1, expl:"sich treffen → wir treffen uns" },
+        { type:"mc", q:"Ordne: Kommst / du / mit / ?", opts:["Kommst du mit?","Du kommst mit?","Mit du kommst?"], ans:0 },
+        { type:"mc", q:"Ordne: Ich / leider / nicht / kann / , weil / ich / Training / habe / .", opts:["Ich kann leider nicht, weil ich habe Training.","Ich leider kann nicht, weil ich Training habe.","Ich kann leider nicht, weil ich Training habe."], ans:2 },
+        { type:"mc", q:"Ordne: Wann / Konzert / das / beginnt / ?", opts:["Wann beginnt das Konzert?","Wann das Konzert beginnt?","Wann beginnt Konzert das?"], ans:0 },
+        { type:"mc", q:"Ordne: Soll / einen / ich / mitbringen / Salat / ?", opts:["Soll ich mitbringen einen Salat?","Soll ich einen Salat mitbringen?","Soll einen Salat ich mitbringen?"], ans:1 },
+        { type:"mc", q:"Schreib das Verb richtig: Mia (einladen) ihre Freunde.", opts:["Mia einladet ihre Freunde.","Mia lädt ein ihre Freunde.","Mia lädt ihre Freunde ein."], ans:2, expl:"trennbar: lädt … ein" },
+        { type:"mc", q:"Verbinde mit weil: Sara kommt gern. Sie hat Lisa lange nicht gesehen.", opts:["Sara kommt gern, weil sie Lisa lange nicht gesehen hat.","Sara kommt gern, weil sie hat Lisa lange nicht gesehen.","Sara kommt gern weil, sie Lisa lange nicht gesehen hat."], ans:0 }
+      ]
+    },
+    {
+      id: "sg5", title: "Study Guide · Übersetzung und Dialog ordnen", src: "Study Guide · 12.7, 12.8",
+      instr: "Tipp: Übersetze den Sinn, nicht Wort für Wort.",
+      items: [
+        { type:"mc", q:"Hast du Lust, am Samstag ins Kino zu gehen?", opts:["Do you feel like going to the cinema on Saturday?","Did you go to the cinema on Saturday?","Do you have time for the cinema on Sunday?"], ans:0 },
+        { type:"mc", q:"Leider kann ich nicht kommen, weil ich lernen muss.", opts:["Luckily I can come because I don't have to study.","Unfortunately I can't come because I have to study.","Unfortunately I can't come because I have to work."], ans:1 },
+        { type:"mc", q:"Um wie viel Uhr geht es los?", opts:["Where does it start?","How long does it take?","What time does it start?"], ans:2 },
+        { type:"mc", q:"Kann ich etwas mitbringen?", opts:["Can I bring something?","Can I come along?","Can you bring something?"], ans:0 },
+        { type:"mc", q:"Englisch → Deutsch: Thanks for the invitation!", opts:["Danke für die Party!","Danke für die Einladung!","Bitte die Einladung!"], ans:1 },
+        { type:"mc", q:"Englisch → Deutsch: See you tonight!", opts:["Bis später!","Bis Samstag!","Bis heute Abend!"], ans:2 },
+        { type:"gap", q:"Ordne den Dialog (Nummer 1–4):\nOkay, bis dann! → ___\nWollen wir am Samstag ins Kino gehen? → ___\nUm 18 Uhr. → ___\nJa, gern! Um wie viel Uhr? → ___", gaps:[{opts:"POS4", ans:["4"]},{opts:"POS4", ans:["1"]},{opts:"POS4", ans:["3"]},{opts:"POS4", ans:["2"]}], expl:"Einladung → Antwort + Frage nach der Uhrzeit → Uhrzeit → Abschied." }
+      ]
+    },
+    {
+      id: "mq1", title: "Probe-Quiz 1 (Mock Quiz)", src: "Study Guide · 14 · 32 Fragen, ca. 35 Minuten",
+      instr: "Wörter für die Lücken (9–13): Einladung · leider · Lust · mitbringen · weil. Lesetext für die Fragen 25–27: siehe Kasten. Frage 32 (Schreiben) steht unten bei den offenen Aufgaben.",
+      reading: "Anna: Hallo Ben! Hast du am Freitag Lust, ins Kino zu gehen?\nBen: Hi Anna! Leider kann ich nicht, weil ich Fußballtraining habe.\nAnna: Schade! Und am Samstag?\nBen: Ja, gern! Um wie viel Uhr?\nAnna: Um 19 Uhr. Treffen wir uns am Kino?\nBen: Okay, bis Samstag!",
+      items: [
+        { type:"mc", q:"1. Wie sagt man höflich ab?", opts:["Ja, gern!","Tut mir leid, ich kann nicht.","Klar, ich komme mit."], ans:1, expl:"Tut mir leid = Absage" },
+        { type:"mc", q:"2. ___ du Lust, ins Schwimmbad zu gehen?", opts:["Hast","Habt","Hat"], ans:0, expl:"du hast" },
+        { type:"mc", q:"3. Welche Frage fragt nach der Uhrzeit?", opts:["Wo treffen wir uns?","Um wie viel Uhr geht es los?","Kann ich etwas mitbringen?"], ans:1 },
+        { type:"mc", q:"4. „Das klingt super!“ ist eine …", opts:["Zusage","Absage","Begründung"], ans:0 },
+        { type:"mc", q:"5. Welcher Satz ist richtig?", opts:["Ich bleibe zu Hause, weil ich bin krank.","Ich bleibe zu Hause, weil ich krank bin.","Ich bleibe zu Hause weil, ich krank bin."], ans:1, expl:"Komma vor weil, bin am Ende." },
+        { type:"mc", q:"6. Du bist zu einem Essen eingeladen und willst fragen, ob du etwas mitbringen sollst.", opts:["Soll ich etwas mitbringen?","Ich freue mich.","Schade, das geht nicht."], ans:0 },
+        { type:"mc", q:"7. „Vielleicht ein andermal?“ bedeutet:", opts:["Maybe another time?","Can I bring something?","What time does it start?"], ans:0 },
+        { type:"mc", q:"8. Was bedeutet „die Verschiebung“?", opts:["invitation","postponement","offer"], ans:1 },
+        { type:"gap", q:"9. Danke für die ___!", gaps:[{opts:"M1", ans:["Einladung"]}] },
+        { type:"gap", q:"10. Ich kann heute ___ nicht kommen.", gaps:[{opts:"M1", ans:["leider"]}] },
+        { type:"gap", q:"11. Hast du ___, mit mir ins Museum zu gehen?", gaps:[{opts:"M1", ans:["Lust"]}] },
+        { type:"gap", q:"12. Kann ich etwas ___?", gaps:[{opts:"M1", ans:["mitbringen"]}] },
+        { type:"gap", q:"13. Ich komme nicht, ___ ich arbeiten muss.", gaps:[{opts:"M1", ans:["weil"]}] },
+        { type:"mc", q:"14. Kategorie: „Ich komme gern.“", opts:"M1K", ans:2 },
+        { type:"mc", q:"15. Kategorie: „Es tut mir leid, ich kann nicht.“", opts:"M1K", ans:0 },
+        { type:"mc", q:"16. Kategorie: „Geht es auch ein bisschen später?“", opts:"M1K", ans:3 },
+        { type:"mc", q:"17. Kategorie: „Soll ich einen Salat mitbringen?“", opts:"M1K", ans:1 },
+        { type:"mc", q:"18. Korrigiere: Wir gehen nicht ins Kino, weil wir haben keine Zeit.", opts:["…, weil wir keine Zeit haben.","…, weil wir haben keine Zeit.","…, weil haben wir keine Zeit."], ans:0 },
+        { type:"mc", q:"19. Korrigiere: Er ist müde, weil er hat viel gelernt.", opts:["…, weil er viel hat gelernt.","…, weil er viel gelernt hat.","…, weil er hat viel gelernt."], ans:1, expl:"Hilfsverb hat am Ende." },
+        { type:"mc", q:"20. Korrigiere: Lisa bleibt zu Hause, weil sie besucht ihre oma.", opts:["…, weil sie ihre Oma besucht.","…, weil sie ihre oma besucht.","…, weil sie besucht ihre Oma."], ans:0, expl:"Verb am Ende und Oma groß (Nomen)." },
+        { type:"mc", q:"21. Korrigiere: Ich komme nicht weil ich muss arbeiten.", opts:["Ich komme nicht weil ich arbeiten muss.","Ich komme nicht, weil ich arbeiten muss.","Ich komme nicht, weil ich muss arbeiten."], ans:1, expl:"Komma vor weil und Modalverb am Ende." },
+        { type:"mc", q:"22. Ordne: mit / Kommst / du / ?", opts:["Du kommst mit?","Kommst du mit?","Mit kommst du?"], ans:1 },
+        { type:"mc", q:"23. Ordne: Uhr / geht / Um / viel / wie / es / los / ?", opts:["Um wie viel Uhr geht es los?","Um wie viel Uhr es geht los?","Um Uhr wie viel geht es los?"], ans:0 },
+        { type:"mc", q:"24. Ordne: kann / Ich / nicht / leider / kommen / .", opts:["Ich kann nicht leider kommen.","Ich leider kann nicht kommen.","Ich kann leider nicht kommen."], ans:2 },
+        { type:"mc", q:"25. Lesetext: Wer lädt wen wozu ein?", opts:["Ben lädt Anna ins Kino ein.","Anna lädt Ben ins Kino ein.","Anna lädt Ben zum Fußballtraining ein."], ans:1 },
+        { type:"mc", q:"26. Lesetext: Was sagt Ben für Freitag? Warum?", opts:["Er sagt ab, weil er Fußballtraining hat.","Er sagt zu, weil er Kino mag.","Er sagt ab, weil er krank ist."], ans:0, expl:"Leider + weil = Absage mit Grund." },
+        { type:"mc", q:"27. Lesetext: Wann und wo treffen sie sich?", opts:["Am Freitag um 19 Uhr am Kino.","Am Samstag um 19 Uhr am Kino.","Am Samstag um 17 Uhr im Café."], ans:1 },
+        { type:"mc", q:"28. Übersetze: Leider kann ich nicht kommen, weil ich arbeiten muss.", opts:["Unfortunately I can't come because I have to work.","Luckily I can come because I don't work.","Unfortunately I can't come because I have to study."], ans:0 },
+        { type:"mc", q:"29. Übersetze: Danke für die Einladung! Ich komme gern.", opts:["Thanks for the invitation! I'll gladly come.","Thanks for the invitation! I can't come.","Thanks for the party! I'm coming later."], ans:0 },
+        { type:"gap", q:"30. Ordne den Dialog (Nummer 1–4):\nSuper, bis später! → ___\nUm 17 Uhr im Stadtcafé. → ___\nHast du heute Lust, ins Café zu gehen? → ___\nJa, gern! Um wie viel Uhr? → ___", gaps:[{opts:"POS4", ans:["4"]},{opts:"POS4", ans:["3"]},{opts:"POS4", ans:["1"]},{opts:"POS4", ans:["2"]}], expl:"Einladung → Frage nach der Uhrzeit → Antwort → Abschied." },
+        { type:"mc", q:"31. Schreib das Verb richtig: Ufuk (einladen) seine Freunde.", opts:["Ufuk einladet seine Freunde.","Ufuk lädt ein seine Freunde.","Ufuk lädt seine Freunde ein."], ans:2, expl:"trennbar: lädt (Position 2) … ein (am Ende)" }
+      ]
+    },
+    {
+      id: "mq2", title: "Probe-Quiz 2 (Mock Quiz)", src: "Study Guide · 15 · 32 Fragen",
+      instr: "Wörter für die Lücken (9–13): gern · Idee · Uhr · mitbringen · Schade. Lesetext für die Fragen 14–17: siehe Kasten. Frage 32 (Schreiben) steht unten bei den offenen Aufgaben.",
+      reading: "Mira: Hi Jan! Ich gehe am Samstag in den Park. Hast du Lust mitzukommen?\nJan: Schade, da kann ich leider nicht. Ich besuche meine Oma.\nMira: Kein Problem. Und am Sonntag?\nJan: Ja, klar! Um wie viel Uhr?\nMira: Um 11 Uhr.\nJan: Kann ich etwas mitbringen?\nMira: Ja, bring bitte einen Salat mit.\nJan: Einverstanden, bis Sonntag!",
+      items: [
+        { type:"mc", q:"1. Eyad sagt: „Klar, ich komme mit.“ Das bedeutet:", opts:["Eyad sagt zu.","Eyad sagt ab."], ans:0, expl:"Klar = Zusage" },
+        { type:"mc", q:"2. A: Wollen wir am Freitag ins Restaurant gehen? B: …", opts:["Ja, gerne! Ich habe großen Hunger.","Tut mir leid, ich habe keine Zeit.","Leider kann ich nicht."], ans:0, expl:"Die Frage verlangt eine Zusage." },
+        { type:"mc", q:"3. Ich kann nicht lange bleiben, ___ ich morgen früh aufstehen muss.", opts:["weil","und","aber"], ans:0, expl:"weil gibt den Grund – und das Verb muss steht am Ende." },
+        { type:"mc", q:"4. Wie fragst du, ob später auch möglich ist?", opts:["Geht es auch ein bisschen später?","Um wie viel Uhr?","Wo treffen wir uns?"], ans:0 },
+        { type:"mc", q:"5. Welcher Satz ist richtig?", opts:["Wir bleiben zu Hause, weil wir müssen lernen.","Wir bleiben zu Hause, weil wir lernen müssen.","Wir bleiben zu Hause, weil müssen wir lernen."], ans:1 },
+        { type:"mc", q:"6. ___ gehen wir in den Klub? – Am Sonntag um 8 Uhr.", opts:["Was","Wann","Wie"], ans:1 },
+        { type:"mc", q:"7. „einladen“ bedeutet:", opts:["to invite","to decline","to suggest"], ans:0 },
+        { type:"mc", q:"8. Was ist eine Begründung?", opts:["Ich muss lernen.","Ja, gern!","Bis später!"], ans:0 },
+        { type:"gap", q:"9. Das ist eine gute ___!", gaps:[{opts:"M2", ans:["Idee"]}] },
+        { type:"gap", q:"10. ___, da kann ich leider nicht.", gaps:[{opts:"M2", ans:["Schade"]}] },
+        { type:"gap", q:"11. Um wie viel ___ treffen wir uns?", gaps:[{opts:"M2", ans:["Uhr"]}] },
+        { type:"gap", q:"12. Soll ich einen Kuchen ___?", gaps:[{opts:"M2", ans:["mitbringen"]}] },
+        { type:"gap", q:"13. Ja, ___! Bis Samstag.", gaps:[{opts:"M2", ans:["gern"]}] },
+        { type:"tf", q:"14. Lesetext: Mira lädt Jan in den Park ein.", ans:"R" },
+        { type:"tf", q:"15. Lesetext: Jan sagt für Samstag zu.", ans:"F", expl:"„Schade, da kann ich leider nicht“ = Absage." },
+        { type:"mc", q:"16. Lesetext: Warum kann Jan am Samstag nicht?", opts:["Er besucht seine Oma.","Er hat Training.","Er ist krank."], ans:0 },
+        { type:"mc", q:"17. Lesetext: Was soll Jan mitbringen?", opts:["Einen Kuchen.","Einen Salat.","Eine Pizza."], ans:1 },
+        { type:"mc", q:"18. Korrigiere: Sie kommt gern, weil sie hat ihre Freundin lange nicht gesehen.", opts:["…, weil sie ihre Freundin lange nicht gesehen hat.","…, weil sie hat ihre Freundin lange nicht gesehen.","…, weil sie ihre Freundin hat lange nicht gesehen."], ans:0, expl:"Hilfsverb hat am Ende." },
+        { type:"mc", q:"19. Korrigiere: Ich lerne Deutsch, weil ich will in Deutschland studieren.", opts:["…, weil ich will studieren in Deutschland.","…, weil ich in Deutschland studieren will.","…, weil ich in Deutschland will studieren."], ans:1, expl:"Modalverb will am Ende." },
+        { type:"mc", q:"20. Korrigiere: Er kommt nicht, weil er hat Training.", opts:["…, weil hat er Training.","…, weil er hat Training.","…, weil er Training hat."], ans:2 },
+        { type:"mc", q:"21. Korrigiere: Ich lade ein meine Freunde.", opts:["Ich lade meine Freunde ein.","Ich einlade meine Freunde.","Ich lade meine Freunde."], ans:0, expl:"trennbar: der Teil „ein“ geht ans Ende." },
+        { type:"mc", q:"22. Ordne: Wo / uns / treffen / wir / ?", opts:["Wo wir treffen uns?","Wo treffen wir uns?","Wo treffen uns wir?"], ans:1 },
+        { type:"mc", q:"23. Ordne: kann / nicht / Ich / kommen / , weil / muss / ich / arbeiten / .", opts:["Ich kann nicht kommen, weil ich muss arbeiten.","Ich kann nicht kommen, weil ich arbeiten muss.","Ich kann nicht kommen, weil muss ich arbeiten."], ans:1 },
+        { type:"mc", q:"24. Ordne: mitbringen / ich / etwas / Kann / ?", opts:["Kann ich etwas mitbringen?","Ich kann etwas mitbringen?","Kann etwas ich mitbringen?"], ans:0 },
+        { type:"mc", q:"25. Nachricht: „Heute Abend 18 Uhr im Stadtcafé?“", opts:"W6", ans:2 },
+        { type:"mc", q:"26. Nachricht: „Pizza essen am Samstag bei mir! Kommt ihr?“", opts:"W6", ans:0 },
+        { type:"mc", q:"27. Nachricht: „Ich kann am Freitag leider nicht.“", opts:"W6", ans:1 },
+        { type:"mc", q:"28. Übersetze: Es beginnt um 19 Uhr. Wir treffen uns um 18:30 Uhr am Eingang.", opts:["It starts at 7 p.m. We're meeting at 6:30 p.m. at the entrance.","It starts at 9 p.m. We're meeting at 8:30 p.m. at the station.","It ends at 7 p.m. We're meeting at 6:30 p.m. at the exit."], ans:0 },
+        { type:"mc", q:"29. Übersetze: Okay, ich freue mich!", opts:["Okay, I'm sorry!","Okay, I'm looking forward to it!","Okay, I'm free!"], ans:1 },
+        { type:"gap", q:"30. Ordne den Dialog (Nummer 1–7):\nOkay, bis dann! → ___\nPasst es morgen um 7 Uhr? → ___\nWollen wir heute ins Kino gehen? → ___\nEs geht leider nicht. → ___\nIch muss heute für die Prüfung lernen. → ___\nWarum? → ___\nOkay, morgen passt gut. → ___", gaps:[{opts:"POS7", ans:["7"]},{opts:"POS7", ans:["5"]},{opts:"POS7", ans:["1"]},{opts:"POS7", ans:["2"]},{opts:"POS7", ans:["4"]},{opts:"POS7", ans:["3"]},{opts:"POS7", ans:["6"]}], expl:"Einladung → Absage → Warum? → Grund → neue Zeit → Zusage → Abschied." },
+        { type:"mc", q:"31. Verbinde mit weil: Hamed kann nicht kommen. Er besucht seinen Vater.", opts:["Hamed kann nicht kommen, weil er seinen Vater besucht.","Hamed kann nicht kommen, weil er besucht seinen Vater.","Hamed kann nicht kommen weil er seine Vater besucht."], ans:0 }
+      ]
     }
   ],
   tasks: [
     { title:"Eigene Sätze schreiben", src:"Präsentation · Aufgabe", text:"Schreibe zu jeder Kategorie ein Beispiel mit deinen eigenen Wörtern.", start:"Zusage: \nAbsage: \nBegründung (weil …): \nAngebot: " },
     { title:"Kommunikation: Eine Verabredung als Chat", src:"Präsentation · Partnerarbeit", text:"1 Lade deine Partnerin / deinen Partner ein: Aktivität, Tag, Uhrzeit.\n2 Reagiere: zusagen oder absagen, mit einem Grund („weil“).\n3 Plant Treffpunkt und Uhrzeit. Tauscht dann die Rollen.\n4 Schreibt eine kurze Chat-Nachricht mit eurer Verabredung.\nHilfe: Hast du Lust, … zu …? · Ja, gern! / Klar, ich komme mit. · Leider kann ich nicht, weil … · Wann und wo treffen wir uns?", start:"A: \nB: \nA: \nB: " },
-    { title:"Exit Ticket", src:"Präsentation · Reflexion", text:"Ich habe gelernt, wie man einlädt, zusagt und absagt.\nMein Satz mit „weil“: Ich kann nicht kommen, weil …\nDas war schwierig und das möchte ich üben:", start:"Mein Satz mit „weil“: Ich kann nicht kommen, weil \nDas war schwierig: " }
+    { title:"Exit Ticket", src:"Präsentation · Reflexion", text:"Ich habe gelernt, wie man einlädt, zusagt und absagt.\nMein Satz mit „weil“: Ich kann nicht kommen, weil …\nDas war schwierig und das möchte ich üben:", start:"Mein Satz mit „weil“: Ich kann nicht kommen, weil \nDas war schwierig: " },
+    { title:"Probe-Quiz 1 · Frage 32: Absage schreiben", src:"Study Guide · Mock Quiz 1", text:"Dein Freund lädt dich am Samstag ins Kino ein. Du kannst nicht. Sag ab und nenne einen Grund mit weil.\nBeispiel-Lösung: Leider kann ich am Samstag nicht kommen, weil ich lernen muss. Schade! Vielleicht ein andermal?", start:"" },
+    { title:"Probe-Quiz 2 · Frage 32: Einladung schreiben", src:"Study Guide · Mock Quiz 2", text:"Schreib eine kurze Chat-Nachricht: Du lädst eine Freundin am Samstag zum Schwimmen ein. Nenne den Tag, die Uhrzeit und den Treffpunkt.\nBeispiel-Lösung: Hi Lena! Hast du am Samstag Lust, schwimmen zu gehen? Wir treffen uns um 15 Uhr am Eingang vom Schwimmbad.", start:"" }
   ]
 }
 ];
@@ -2680,7 +2948,8 @@ function igText(card, en){
   if (en) return [...c.querySelectorAll("small, .en")].map(x => x.textContent.trim()).join(". ");
   c.querySelectorAll("small, .en").forEach(x => x.remove());
   c.querySelectorAll("b").forEach(x => x.append(". "));            // pause after card titles
-  c.querySelectorAll("li, p, i, div").forEach(x => x.append(" "));  // keep words of separate blocks apart
+  c.querySelectorAll("li, p, i, div, td, th").forEach(x => x.append(" "));  // keep words of separate blocks apart
+  c.querySelectorAll("tr").forEach(x => x.append(". "));
   return c.textContent.replace(/[\p{Extended_Pictographic}️‍]/gu, "").replace(/[…+]/g, "")
     .replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.?!:])/g, "$1").replace(/([.!?:])(\s*[,.])+/g, "$1").trim();
 }
