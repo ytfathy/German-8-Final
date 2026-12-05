@@ -334,6 +334,31 @@ body{background:#16293a;font-family:var(--h-body)}
 #learnApp .examhead p{margin:4px 0 0;color:var(--muted);font-weight:600;max-width:65ch}
 #learnApp .result{margin:16px 0;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 @media (max-width:640px){#learnApp .result{grid-template-columns:1fr}}
+/* Prüfung (own exam) */
+#learnApp .xunits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+#learnApp .xu{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--paper);cursor:pointer}
+#learnApp .xu:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}
+#learnApp .xu input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:var(--c)}
+#learnApp .xu small{display:block;color:var(--muted);font-weight:700}
+#learnApp .xn{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;background:var(--paper)}
+#learnApp .xn:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff)}
+#learnApp .xn input{accent-color:var(--accent)}
+#learnApp .xhist{display:grid;gap:8px}
+#learnApp .xh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+#learnApp .xh > div{flex:1 1 220px}
+#learnApp .xh small{display:block;color:var(--muted)}
+#learnApp .xp{font-weight:800;border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+#learnApp .xp.good{background:var(--okbg);color:var(--ok)}
+#learnApp .xp.mid{background:var(--warnbg);color:var(--warn)}
+#learnApp .xp.low{background:var(--badbg);color:var(--bad)}
+#learnApp .ghead.xg{margin-top:22px}
+#learnApp .xwrong ol{padding-left:22px;margin:0}
+#learnApp .xwrong li{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#learnApp .xwrong li > b{display:block;margin:2px 0 4px}
+#learnApp .xsrc{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
+#learnApp .xbad{color:var(--bad);font-weight:700}
+#learnApp .xgood{color:var(--ok);font-weight:800}
+#learnApp .xwrong small{display:block;color:var(--muted);margin-top:2px}
 #learnApp .ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%), #e5e9f4 0);margin:0 auto}
 #learnApp .ring div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
 #learnApp .ring b{font-family:var(--display);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
@@ -523,7 +548,8 @@ body{background:#16293a;font-family:var(--h-body)}
     <div class="hhead">
       <div class="hlogo" aria-hidden="true">🔎</div>
       <div><h1>Erich ist verschwunden</h1><div class="hsub">Deutsch lernen mit der Geschichte · Akt 1 &amp; Akt 2</div></div>
-      <button type="button" class="chipb" data-go="learn:gram1-quiz" style="margin-left:auto">📐 Grammatik</button>
+      <button type="button" class="chipb" data-go="learn:pruefung" style="margin-left:auto">📝 Prüfung</button>
+      <button type="button" class="chipb" data-go="learn:gram1-quiz">📐 Grammatik</button>
       <a class="chipb" href="/auth/logout" style="text-decoration:none">🚪 Abmelden · Log out</a>
     </div>
     <div class="doors">
@@ -585,6 +611,7 @@ body{background:#16293a;font-family:var(--h-body)}
     <button class="notesbtn homebtn" type="button" data-go="home">🏠 Home</button>
     <button class="notesbtn" type="button" data-go="book">📖 Bilderbuch</button>
     <button class="notesbtn" type="button" data-go="learn:gram1-quiz">📐 Grammatik</button>
+    <button class="notesbtn" type="button" data-go="learn:pruefung">📝 Prüfung</button>
     <button class="notesbtn" id="notesbtn" type="button">⚑ Hinweise</button>
     <a class="notesbtn" href="/auth/logout" style="text-decoration:none">🚪 Abmelden</a>
   </div>
@@ -613,6 +640,7 @@ body{background:#16293a;font-family:var(--h-body)}
   <button class="tb" type="button" id="btnFull">⛶ Vollbild</button>
   <button class="tb" type="button" id="btnNotes">⚑ Hinweise</button>
   <button class="tb" type="button" data-go="learn:gram1-quiz">📐 Grammatik</button>
+  <button class="tb" type="button" data-go="learn:pruefung">📝 Prüfung</button>
   <a class="tb" href="/auth/logout" style="text-decoration:none">🚪 Abmelden</a>
 </div>
 
@@ -2772,6 +2800,7 @@ document.addEventListener("click", e => {
   if (!e.target.closest || !e.target.closest("#learnApp")) return;
   const t = e.target.closest("button, a[data-jump], .vc");
   if (!t) return;
+  if (xClick(t)) return;
   const u = unitById(S.unit);
   if (t.dataset.unit){ S.unit = t.dataset.unit; S.tab = tabsFor(unitById(S.unit))[0][0]; store.set("unit", S.unit); go(); return; }
   if (t.dataset.tab){ switchTab(t.dataset.tab); window.scrollTo({top:0}); return; }
@@ -2854,6 +2883,7 @@ function go(){ const h = S.unit + "-" + S.tab; if (location.hash.slice(1) !== h)
 function fromHash(){
   const h = location.hash.slice(1);
   if (h === "sheets"){ return printSheets(); }
+  if (h === "pruefung"){ return xBuilder(); }
   const m = h.match(/^(akt\d|gram\d)(?:-(lernen|video|wortschatz|quiz|test))?$/);
   S.unit = m ? m[1] : (store.get("unit", null) || UNITS[0].id);
   if (!ALL.some(u => u.id === S.unit)) S.unit = UNITS[0].id;
@@ -2867,6 +2897,146 @@ function fromHash(){
 function printSheets(){
   document.body.classList.add("sheets");
   $("#app").innerHTML = `<section class="panel vocabp on">${UNITS.map(u => `<div class="unitblock" style="--accent:${u.color}">${sheetsHTML(u,{all:true})}</div>`).join("")}</section>`;
+}
+
+/* ---------- Prüfung: own exam from chosen lessons, saved in this browser, report, retry wrong answers ---------- */
+const ITEM = {}; let xOrd = 0;
+ALL.forEach(u => u.items.forEach(it => { it.unit = u; it.ord = xOrd++; ITEM[it.id] = it; }));
+const unitLabel = u => (u.gram ? "Lektion " : "Akt ") + u.num;
+const unitName = u => u.titleDe.split("–").slice(1).join("–").trim() || u.titleDe;
+const xPool = u => u.items.filter(it => !it.noKey);   // 7a has no answer key: never in a Prüfung
+const xHist = () => store.get("exams", []);
+const X = { ids: [], title: "", retry: false, att: null };
+
+function xShow(html){
+  vStop();
+  document.getElementById("learnApp").style.setProperty("--accent", "#0f766e");
+  renderUnits();
+  $("#app").innerHTML = html;
+  window.scrollTo({top: 0});
+}
+function xBuilder(){
+  if (location.hash.slice(1) !== "pruefung") history.replaceState(null, "", "#pruefung");
+  const hist = xHist();
+  xShow(`<section class="hero"><span class="kicker">📝 Prüfung</span><h2>Meine eigene Prüfung</h2><div class="en">Choose lessons, take the test, see your report and practise your mistakes.</div></section>
+  <div class="card">
+    <h3 class="sidehead">1 · Lektionen wählen</h3>
+    <div class="xunits">${ALL.map(u => `<label class="xu" style="--c:${u.color}"><input type="checkbox" value="${u.id}"><span><b>${unitLabel(u)}</b> ${esc(unitName(u))}<small>${xPool(u).length} Fragen</small></span></label>`).join("")}</div>
+    <h3 class="sidehead" style="margin-top:16px">2 · Wie viele Fragen?</h3>
+    <div class="chips">${[10,20,30,0].map(n => `<label class="xn"><input type="radio" name="xn" value="${n}" ${n===20?"checked":""}> ${n || "Alle"}</label>`).join("")}</div>
+    <p class="hint">Die Fragen werden zufällig aus den gewählten Lektionen genommen.</p>
+    <div class="actions"><button type="button" class="btn yellow" data-act="xstart">▶ Prüfung starten</button><span class="hint" id="xmsg" aria-live="polite"></span></div>
+  </div>
+  ${hist.length ? `<div class="card" style="margin-top:16px">
+    <h3 class="sidehead">📊 Meine Ergebnisse <span class="hint">(in diesem Browser gespeichert)</span></h3>
+    <div class="xhist">${hist.map((h, i) => `<div class="xh">
+      <div><b>${esc(h.title)}</b><small>${new Date(h.date).toLocaleString("de-DE", {dateStyle:"short", timeStyle:"short"})} · ${h.total} Fragen${h.retry ? " · Wiederholung" : ""}</small></div>
+      <span class="xp ${h.pct>=75 ? "good" : h.pct>=50 ? "mid" : "low"}">${h.pct}%</span>
+      <button type="button" class="btn small ghost" data-act="xreport" data-i="${i}">📄 Bericht</button>
+      ${h.wrong.length ? `<button type="button" class="btn small" data-act="xretry" data-i="${i}">↻ ${h.wrong.length} Fehler wiederholen</button>` : ""}
+    </div>`).join("")}</div>
+    <div class="actions"><button type="button" class="btn small ghost" data-act="xclear">🗑 Ergebnisse löschen</button></div>
+  </div>` : ""}`);
+}
+function xStart(ids, title, retry){
+  X.ids = ids; X.title = title; X.retry = retry; X.att = null;
+  let k = 0, lastG = null;
+  const its = ids.map(id => ITEM[id]).filter(Boolean);
+  xShow(`<section class="hero"><span class="kicker">📝 Prüfung · ${its.length} Fragen</span><h2>${esc(title)}</h2><div class="en">Beantworte alle Fragen und klicke am Ende auf „Prüfung abgeben“.</div></section>
+  <div id="xexam">${its.map(it => {
+    let head = "";
+    if (it.group !== lastG){ lastG = it.group; const g = it.group;
+      head = `<div class="ghead xg"><h3>${esc(g.title)}</h3><span class="src">${esc(unitLabel(it.unit))}</span></div>${g.instr ? `<p class="instr">${esc(g.instr)}</p>` : ""}${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}`; }
+    return head + itemHTML(it, "exam", ++k).replace('data-id="', 'data-xid="');
+  }).join("")}</div>
+  <div id="xresult"></div>
+  <div class="actions" id="xactions"><button type="button" class="btn yellow" data-act="xsubmit">✔ Prüfung abgeben</button><button type="button" class="btn ghost" data-act="xback">Abbrechen</button><span class="hint" id="xunans" aria-live="polite"></span></div>`);
+}
+function xGiven(el, it){
+  if (it.type === "tf" || it.type === "mc"){ const s = el.querySelector(".opt.sel"); if (!s) return ""; return it.type === "tf" ? (s.dataset.v === "R" ? "Richtig" : "Falsch") : it.opts[Number(s.dataset.v)]; }
+  if (it.type === "gap"){ const v = [...el.querySelectorAll("select")].map(s => s.value); return v.some(Boolean) ? v.map(x => x || "–").join(" · ") : ""; }
+  return el.querySelector("textarea").value.trim();
+}
+function xSave(att){ const h = xHist(); const i = h.findIndex(x => x.date === att.date); if (i >= 0) h[i] = att; else h.unshift(att); store.set("exams", h.slice(0, 30)); }
+function xSubmit(){
+  const res = [...document.querySelectorAll("#xexam [data-xid]")].map(el => {
+    const it = ITEM[el.dataset.xid], r = evaluate(el, it); markItem(el, it, r);
+    return {it, ok: r.ok, given: xGiven(el, it)};
+  });
+  const right = res.filter(r => r.ok).length;
+  X.att = { date: Date.now(), title: X.title, retry: X.retry, ids: X.ids, total: res.length, right, pct: Math.round(right / res.length * 100),
+            wrong: res.filter(r => !r.ok).map(r => ({id: r.it.id, given: r.given})) };
+  xSave(X.att);
+  $("#xactions").innerHTML = "";
+  $("#xresult").innerHTML = xReportHTML(X.att);
+  $("#xresult").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}
+function xQ(it){ return it.q.replace(/___/g, "…").replace(/\n/g, " / "); }
+function xReportHTML(att){
+  const wrong = new Set(att.wrong.map(w => w.id)), by = {};
+  att.ids.forEach(id => { const it = ITEM[id]; if (!it) return; const b = by[it.unit.id] || (by[it.unit.id] = [0, 0]); b[1]++; if (!wrong.has(id)) b[0]++; });
+  const p = att.pct;
+  const v = p >= 90 ? ["Ausgezeichnet! 🏆","Excellent!"] : p >= 75 ? ["Sehr gut! 🌟","Very good – only a few mistakes."] : p >= 50 ? ["Gut gemacht! 👍","Good – practise your mistakes below."] : ["Weiter üben! 💪","Keep practising – repeat the wrong questions."];
+  const weak = Object.entries(by).filter(([, [r, t]]) => r / t < .6).map(([k]) => unitLabel(unitById(k)));
+  return `<div class="card result">
+    <div class="ring" style="--p:${p}"><div><div><b>${p}%</b><small>${att.right} / ${att.total} richtig</small></div></div></div>
+    <div class="verdict"><h3>${v[0]}</h3><p>${v[1]}</p>
+      <p class="hint">${esc(att.title)} · ${new Date(att.date).toLocaleString("de-DE", {dateStyle:"medium", timeStyle:"short"})}${att.retry ? " · Wiederholung" : ""}</p>
+      <div class="bars">${Object.entries(by).map(([k, [r, t]]) => `<div class="bar"><span>${esc(unitLabel(unitById(k)))}</span><span class="t"><i style="width:${r/t*100}%"></i></span><span class="v">${r}/${t}</span></div>`).join("")}</div>
+      ${weak.length ? `<p class="hint" style="margin-top:8px">Noch üben: ${esc(weak.join(", "))}</p>` : ""}
+      <div class="actions">${att.wrong.length ? `<button type="button" class="btn" data-act="xretry" data-date="${att.date}">↻ ${att.wrong.length} falsche Fragen wiederholen</button>` : ""}
+        <button type="button" class="btn ghost" data-act="xnew">📝 Neue Prüfung</button>
+        <button type="button" class="btn ghost" data-act="xprint">🖨 Bericht drucken</button></div>
+    </div></div>
+    ${att.wrong.length ? `<div class="card xwrong"><h3 class="sidehead">❌ Falsche Antworten (${att.wrong.length})</h3><ol>${att.wrong.map(w => { const it = ITEM[w.id]; if (!it) return "";
+      return `<li><span class="xsrc">${esc(unitLabel(it.unit))} · ${esc(short(it.group.title))}</span><b>${esc(xQ(it))}</b>
+        <div>Deine Antwort: <span class="xbad">${esc(w.given || "– keine Antwort –")}</span></div>
+        <div>Richtige Antwort: <span class="xgood">${esc(correctText(it))}</span></div>${it.expl ? `<small>💡 ${esc(it.expl)}</small>` : ""}</li>`; }).join("")}</ol></div>`
+    : `<p class="hint" style="text-align:center">Alle Antworten richtig – super! 🏆</p>`}`;
+}
+function xRetry(att){
+  const ids = att.wrong.map(w => w.id).filter(id => ITEM[id]);
+  if (ids.length) xStart(ids, "Wiederholung: " + att.title.replace(/^Wiederholung: /, ""), true);
+}
+/* returns true when it handled the click */
+function xClick(t){
+  const act = t.dataset.act, hist = xHist();
+  const item = t.closest("#xexam .item");
+  if (item && t.classList.contains("opt")){ if (!t.disabled) item.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === t)); return true; }
+  if (item && act === "override" && X.att){   // open answer accepted by the student/teacher after submitting
+    const id = item.dataset.xid; markItem(item, ITEM[id], {answered: true, ok: true});
+    X.att.wrong = X.att.wrong.filter(w => w.id !== id); X.att.right++; X.att.pct = Math.round(X.att.right / X.att.total * 100);
+    xSave(X.att); $("#xresult").innerHTML = xReportHTML(X.att); return true;
+  }
+  if (item) return true;
+  if (!act || act[0] !== "x") return false;
+  if (act === "xstart"){
+    const units = [...document.querySelectorAll(".xu input:checked")].map(i => unitById(i.value));
+    if (!units.length){ $("#xmsg").textContent = "Bitte mindestens eine Lektion wählen."; return true; }
+    const n = Number((document.querySelector('input[name="xn"]:checked') || {}).value) || 0;
+    let pool = units.flatMap(xPool);
+    if (n && n < pool.length){ // spread the questions evenly over the chosen lessons (round robin over shuffled pools)
+      const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const pools = units.map(u => mix(xPool(u))), pick = [];
+      for (let r = 0; pick.length < n; r++) pools.forEach(p => { if (pick.length < n && p[r]) pick.push(p[r]); });
+      pool = pick.sort((a, b) => a.ord - b.ord);
+    }
+    xStart(pool.map(it => it.id), units.map(unitLabel).join(" + "), false); return true;
+  }
+  if (act === "xsubmit"){
+    const missing = [...document.querySelectorAll("#xexam [data-xid]")].filter(el => !evaluate(el, ITEM[el.dataset.xid]).answered).length;
+    if (missing && !t.dataset.confirm){ t.dataset.confirm = "1"; t.textContent = "Trotzdem abgeben"; $("#xunans").textContent = `${missing} Fragen sind noch offen. Klicke noch einmal, um trotzdem abzugeben.`; return true; }
+    xSubmit(); return true;
+  }
+  if (act === "xback" || act === "xnew"){ xBuilder(); return true; }
+  if (act === "xprint"){ window.print(); return true; }
+  if (act === "xreport"){ const a = hist[Number(t.dataset.i)]; if (a){ X.att = null; xShow(`<section class="hero"><span class="kicker">📄 Bericht</span><h2>${esc(a.title)}</h2></section>${xReportHTML(a)}<div class="actions"><button type="button" class="btn ghost" data-act="xback">← Zurück</button></div>`); } return true; }
+  if (act === "xretry"){ const a = t.dataset.date ? hist.find(h => String(h.date) === t.dataset.date) : hist[Number(t.dataset.i)]; if (a) xRetry(a); return true; }
+  if (act === "xclear"){
+    if (!t.dataset.confirm){ t.dataset.confirm = "1"; t.textContent = "Wirklich alle Ergebnisse löschen?"; return true; }
+    store.set("exams", []); xBuilder(); return true;
+  }
+  return false;
 }
 
 S.sayEn = !!store.get("sayEn", false);
@@ -3261,6 +3431,7 @@ window.Book = { stop: stopAll, cover: showCover, openAt(n){ const i = Math.min(S
     if ((m = h.match(/^(akt\d|gram\d)(-(lernen|video|wortschatz|quiz|test))?$/))) App.learn(h);
     else if ((m = h.match(/^seite-(\d+)$/))) App.book(Number(m[1]));
     else if (h === "bilderbuch") App.book();
+    else if (h === "pruefung") App.learn(h);
     else App.home();
   }
   window.addEventListener("hashchange", route);
