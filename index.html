@@ -20,8 +20,6 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #home::before,#home::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:999px 999px 0 0}
 #home::before{width:420px;height:620px;right:-300px;top:-60px;border:40px solid rgba(218,153,149,.35);border-bottom:0}
 #home::after{width:360px;height:560px;left:-250px;bottom:-220px;border:38px solid rgba(104,140,120,.22);border-bottom:0}
-/* every emoji is wrapped in .emo by script and drawn in palette tones */
-.emo{filter:url(#palDuo)}
 #home .tape{height:12px;background:repeating-linear-gradient(-45deg,#da9995 0 22px,#59404e 22px 30px);position:relative;z-index:1}
 #home .hwrap{max-width:1080px;margin:0 auto;padding:28px 16px 40px;position:relative;z-index:1}
 #home .hhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
@@ -72,7 +70,7 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #home .dart svg{width:100%;height:100%;display:block}
 #home .vocabart{background:#8c5862;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px}
 #home .vt{background:#f2dabd;color:#59404e;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:5px solid #59404e;font-size:.78rem;font-weight:800}
-#home .vt span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:30px;line-height:1.2;filter:url(#palDuo)}
+#home .vt span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:30px;line-height:1.2}
 #home .vt b{color:#59404e} #home .vt.die{border-color:#da9995} #home .vt.die b{color:#8c5862} #home .vt.das{border-color:#688c78} #home .vt.das b{color:#688c78}
 #home .vt.v{border-color:#8c5862} #home .vt.v b{color:#8c5862}
 #home .dbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -197,7 +195,7 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #learnApp .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 #learnApp .vc{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:center;break-inside:avoid;page-break-inside:avoid;cursor:pointer;position:relative}
 #learnApp .vc .pic{height:112px;display:flex;align-items:center;justify-content:center;font-family:var(--emoji);line-height:1;padding:8px}
-#learnApp .vc .pic span{font-size:56px;filter:url(#palDuo)}
+#learnApp .vc .pic span{font-size:56px}
 #learnApp .vc .pic.two span{font-size:44px}
 #learnApp .vc .pic.three span{font-size:34px}
 #learnApp .vc .tx{padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
@@ -512,8 +510,8 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #bookApp .ill{flex:0 0 auto;height:44%;min-height:150px;border-radius:14px;overflow:hidden;border:3px solid #f2dabd;box-shadow:0 2px 0 rgba(140,88,98,0.25),0 6px 14px rgba(89,64,78,.15);background:rgba(218,153,149,0.45)}
 #bookApp .ill svg{display:block;width:100%;height:100%}
 #bookApp .ill.photo{position:relative;background:#59404e}
-#bookApp .ill.photo img{display:block;width:100%;height:100%;filter:url(#palDuo)}
-#bookApp .ill.photo img.bg{position:absolute;inset:0;object-fit:cover;filter:url(#palDuo) blur(14px) brightness(.8);transform:scale(1.12)}
+#bookApp .ill.photo img{display:block;width:100%;height:100%}
+#bookApp .ill.photo img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(.55);transform:scale(1.12)}
 #bookApp .ill.photo img.fg{position:relative;object-fit:contain}
 #bookApp .ill.photo.drawn{background:rgba(218,153,149,0.45)}
 #bookApp .phnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(242,218,189,.85);color:var(--ink);font-size:1.4rem;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:0 2px 6px rgba(89,64,78,.3)}
@@ -523,8 +521,8 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #bookApp .dots span{width:8px;height:8px;border-radius:50%;background:rgba(242,218,189,.5)}
 #bookApp .dots span.on{background:#f2dabd}
 #bookApp .cover .art{position:relative}
-#bookApp .cover .art img{width:100%;height:100%;display:block;filter:url(#palDuo)}
-#bookApp .cover .art img.bg{position:absolute;inset:0;object-fit:cover;filter:url(#palDuo) blur(14px) brightness(.8);transform:scale(1.12)}
+#bookApp .cover .art img{width:100%;height:100%;display:block}
+#bookApp .cover .art img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(.55);transform:scale(1.12)}
 #bookApp .cover .art img.fg{position:relative;object-fit:contain}
 #bookApp .text{flex:1 1 auto;overflow:auto;margin-top:12px;padding-right:4px}
 #bookApp .sents{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -601,17 +599,6 @@ body{background:#f2dabd;font-family:var(--h-body)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <!-- palDuo: maps any picture's light/dark onto the palette (purple → wine → pink clay → cream) -->
-    <filter id="palDuo" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues=".349 .549 .855 .949"/>
-        <feFuncG type="table" tableValues=".251 .345 .600 .855"/>
-        <feFuncB type="table" tableValues=".306 .384 .584 .741"/>
-      </feComponentTransfer>
-    </filter>
-  </svg>
 <div id="home" class="screen">
   <div class="tape" aria-hidden="true"></div>
   <div class="hwrap">
@@ -3648,20 +3635,7 @@ const S = { i: 0, side: "de", ph: {} };
 const mobile = () => matchMedia("(max-width:860px)").matches;
 const pageNo = (i, side) => i*2 + (side === "de" ? 1 : 2);
 const TOTAL_PAGES = SPREADS.length * 2;
-/* every drawn colour is mapped to the nearest of the 5 palette colours (redmean distance) */
-const PAL = [["#f2dabd",242,218,189],["#da9995",218,153,149],["#8c5862",140,88,98],["#688c78",104,140,120],["#59404e",89,64,78]];
-const palCache = {};
-function palHex(h){
-  const k = h.toLowerCase();
-  if (palCache[k]) return palCache[k];
-  const x = k.length === 4 ? k.slice(1).split("").map(c => parseInt(c + c, 16)) : [1,3,5].map(i => parseInt(k.slice(i, i + 2), 16));
-  let best = PAL[0][0], bd = Infinity;
-  PAL.forEach(([hex, r, g, b]) => { const rm = (x[0] + r) / 2, dr = x[0] - r, dg = x[1] - g, db = x[2] - b;
-    const d = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db; if (d < bd){ bd = d; best = hex; } });
-  return palCache[k] = best;
-}
-const palMap = s => s.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, palHex);
-const svgWrap = inner => `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${palMap(inner)}</svg>`;
+const svgWrap = inner => `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
 const artCache = {};
 function art(i){ if (!artCache[i]) artCache[i] = svgWrap(SPREADS[i].art()); return artCache[i]; }
 
@@ -3704,7 +3678,7 @@ function pageHTML(i, side, live){
     const lines = CAST.map(c => de ? c.de : c.en);
     inner = `<div class="phead">${langTag(side)}<span class="place">${de ? "Akt 1 und Akt 2" : "Act 1 and Act 2"}</span></div>
       <h2 class="big">${de ? "Die Personen" : "The characters"}</h2>
-      <div class="text"><ol class="sents cast">${CAST.map((c,k) => `<li class="sent castrow" data-i="${k}" tabindex="0"><svg viewBox="-46 -208 92 92" aria-hidden="true">${palMap(head(c.who,0,-160,1.0,"happy"))}</svg><span>${esc(lines[k])}</span></li>`).join("")}</ol></div>
+      <div class="text"><ol class="sents cast">${CAST.map((c,k) => `<li class="sent castrow" data-i="${k}" tabindex="0"><svg viewBox="-46 -208 92 92" aria-hidden="true">${head(c.who,0,-160,1.0,"happy")}</svg><span>${esc(lines[k])}</span></li>`).join("")}</ol></div>
       ${audioBar(side)}`;
   } else {
     const t = de
@@ -4020,7 +3994,7 @@ window.Book = { stop: stopAll, cover: showCover, openAt(n){ const i = Math.min(S
     book(n){ show("book"); if (n) Book.openAt(n); else { Book.cover(); setHash("bilderbuch"); } }
   };
   window.App = App;
-  document.getElementById("homeBookArt").innerHTML = `<img src="${PHOTOS.bench}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#palDuo) blur(14px) brightness(.8);transform:scale(1.12)"><img src="${PHOTOS.bench}" alt="" style="position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:url(#palDuo)">`;
+  document.getElementById("homeBookArt").innerHTML = `<img src="${PHOTOS.bench}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.55);transform:scale(1.12)"><img src="${PHOTOS.bench}" alt="" style="position:relative;width:100%;height:100%;object-fit:contain;display:block">`;
   // hub cards (built from the lesson data, so new lessons appear automatically)
   const card = (u, label, name, sub, btns) => `<div class="ucard" style="--c:${u.color}"><div class="uh"><small>${label}</small><h3>${name}</h3></div>
     <div class="ub"><p>${sub}</p><span class="cnt">${u.vcount ? u.vcount + " Wörter · " : ""}${u.items.length} Fragen</span>
@@ -4049,22 +4023,6 @@ window.Book = { stop: stopAll, cover: showCover, openAt(n){ const i = Math.min(S
     else App.home();
   }
   window.addEventListener("hashchange", route);
-  // palette only: wrap emoji in <span class="emo"> so the palDuo filter can tint them (option texts cannot be styled)
-  const EMO = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator})*/gu;
-  const SKIP = new Set(["SCRIPT","STYLE","TEXTAREA","OPTION","SELECT","svg","text","tspan","TITLE"]);
-  function emoWrap(root){
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n){
-      const p = n.parentNode; if (!p || SKIP.has(p.nodeName) || (p.closest && p.closest(".emo, svg, .vc .pic, .vt span"))) return NodeFilter.FILTER_REJECT;
-      EMO.lastIndex = 0; return EMO.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
-    const list = []; while (w.nextNode()) list.push(w.currentNode);
-    list.forEach(n => { const f = document.createDocumentFragment(); let last = 0; n.data.replace(EMO, (m, i) => {
-      if (i > last) f.append(n.data.slice(last, i)); const sp = document.createElement("span"); sp.className = "emo"; sp.textContent = m; f.append(sp); last = i + m.length; return m; });
-      if (last < n.data.length) f.append(n.data.slice(last)); n.parentNode.replaceChild(f, n); });
-  }
-  emoWrap(document.body);
-  let emoQ = false;
-  new MutationObserver(() => { if (emoQ) return; emoQ = true; requestAnimationFrame(() => { emoQ = false; emoWrap(document.body); }); })
-    .observe(document.body, { childList: true, subtree: true });
   route();
 })();
 
