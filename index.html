@@ -605,7 +605,8 @@ body{background:#16293a;font-family:var(--h-body)}
       <div class="mrow"><b>📐 Grammatik</b>
         <button type="button" class="chipb" data-go="learn:gram1-quiz">Lektion 1 · Sich verabreden</button>
         <button type="button" class="chipb" data-go="learn:gram2-quiz">Lektion 2 · Wollt ihr kommen? (weil)</button>
-        <button type="button" class="chipb" data-go="learn:gram3-lernen">Lektion 3 · Einladungen: Kommst du mit?</button></div>
+        <button type="button" class="chipb" data-go="learn:gram3-lernen">Lektion 3 · Einladungen: Kommst du mit?</button>
+        <button type="button" class="chipb" data-go="learn:gram4-lernen">Lektion 4 · Nach der Schulzeit</button></div>
     </div>
     <div class="foot">Nach dem Buch „Erich ist verschwunden“ von Regine Böttcher und Susanne Lang.</div>
   </div>
@@ -1364,6 +1365,8 @@ const OPTS = {
   HW8: ["Uhr","Lust","weil","Einladung","leider","mitbringen","gern"],
   POS10: ["1","2","3","4","5","6","7","8","9","10"],
   POS4: ["1","2","3","4"],
+  K2W: ["Krankenschwester werden","Informatik studieren","Grafik studieren","als Verkäufer arbeiten","als Au-pair in England","durch Südamerika reisen","Altenpfleger","Hotelkaufmann","auf Messen jobben","Medizin studieren","Grafikerin bei einer Zeitschrift"],
+  K2B: ["A · eine Ausbildung angefangen.","B · bei der Firma bleiben.","C · bin ich fertig.","D · drei Jahre.","E · in einem Café als Kellner gejobbt.","F · zum Techniker.","G · weil ich viel lerne und die Kollegen nett sind."],
   POS7: ["1","2","3","4","5","6","7"],
   SGE: ["I'm sorry.","Maybe another time?","That sounds great!","Can I bring something?","I'm looking forward to it."],
   SGR: ["A · Ja, gern! Um wie viel Uhr?","B · Das ist aber schade. Was ist denn los?","C · Kein Problem. Komm einfach, wenn du fertig bist.","D · Ja, bring bitte einen Salat mit."],
@@ -2060,6 +2063,229 @@ const GRAMMAR = [
     { title:"Exit Ticket", src:"Präsentation · Reflexion", text:"Ich habe gelernt, wie man einlädt, zusagt und absagt.\nMein Satz mit „weil“: Ich kann nicht kommen, weil …\nDas war schwierig und das möchte ich üben:", start:"Mein Satz mit „weil“: Ich kann nicht kommen, weil \nDas war schwierig: " },
     { title:"Probe-Quiz 1 · Frage 32: Absage schreiben", src:"Study Guide · Mock Quiz 1", text:"Dein Freund lädt dich am Samstag ins Kino ein. Du kannst nicht. Sag ab und nenne einen Grund mit weil.\nBeispiel-Lösung: Leider kann ich am Samstag nicht kommen, weil ich lernen muss. Schade! Vielleicht ein andermal?", start:"" },
     { title:"Probe-Quiz 2 · Frage 32: Einladung schreiben", src:"Study Guide · Mock Quiz 2", text:"Schreib eine kurze Chat-Nachricht: Du lädst eine Freundin am Samstag zum Schwimmen ein. Nenne den Tag, die Uhrzeit und den Treffpunkt.\nBeispiel-Lösung: Hi Lena! Hast du am Samstag Lust, schwimmen zu gehen? Wir treffen uns um 15 Uhr am Eingang vom Schwimmbad.", start:"" }
+  ]
+},
+{
+  id: "gram4", num: 4, gram: true,
+  titleDe: "Lektion 4 – Nach der Schulzeit",
+  titleEn: "Lesson 4 – After school: jobs, plans and school memories",
+  pages: "Kapitel 2 · W3 CW · Study Guide (Zusatzthema)",
+  color: "#0891b2",
+  learn: `
+  <div class="ig">
+    <section class="ig-goals">
+      <h3>🎯 Heute lernst du … <span class="en">In this lesson</span></h3>
+      <ol>
+        <li><b>🧭 Wege</b>Welche Wege gibt es nach der Schule: Studium, Ausbildung, Jobben, Reisen?<small>Paths after school.</small></li>
+        <li><b>💼 Berufe</b>Über Berufe und Pläne sprechen.<small>Talk about jobs and plans.</small></li>
+        <li><b>🔗 Begründen</b>Pläne mit „weil“ und „um … zu“ erklären.<small>Give reasons and purposes.</small></li>
+        <li><b>🕰️ Erinnern</b>Über die Schulzeit erzählen: war, hatte, konnte, musste …<small>Talk about school memories in the past.</small></li>
+      </ol>
+    </section>
+
+    <section>
+      <h3 class="ig-h">1 · Wege nach der Schule <span class="en">Paths after school</span></h3>
+      <div class="ig-flow">
+        <div class="ig-node inv"><span class="ig-ic">🏫</span><b>Schule</b><span class="en">school</span>
+          <ul><li>das Abitur</li><li>das Zeugnis</li><li>die Note</li></ul></div>
+        <div class="ig-arrow" aria-hidden="true">➜</div>
+        <div class="ig-split">
+          <div class="ig-node yes"><span class="ig-ic">🎓</span><b>Studium</b><span class="en">university</span>
+            <ul><li>an der Universität studieren</li><li>die Vorlesung, der Professor</li></ul></div>
+          <div class="ig-node plan"><span class="ig-ic">🔧</span><b>Ausbildung</b><span class="en">apprenticeship</span>
+            <ul><li>die Lehre, die Berufsschule</li><li>der / die Auszubildende</li></ul></div>
+          <div class="ig-node"><span class="ig-ic">🌍</span><b>Jobben & Reisen</b><span class="en">work & travel</span>
+            <ul><li>ein Praktikum machen</li><li>als Au-pair arbeiten · auf Messen jobben</li></ul></div>
+        </div>
+        <div class="ig-arrow" aria-hidden="true">➜</div>
+        <div class="ig-node inv"><span class="ig-ic">💼</span><b>Beruf</b><span class="en">job</span>
+          <ul><li>der Mitarbeiter / die Mitarbeiterin</li><li>bei einer Firma arbeiten</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">2 · Wortschatz: Schule, Studium, Ausbildung <span class="en">School and study vocabulary</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card c-offer"><b>🏫 Schule</b><p>der Lehrer / die Lehrerin · der Schüler / die Schülerin · die Klasse · der Unterricht · das Fach · die Note · das Zeugnis · das Abitur</p><small>teacher · pupil · class · lessons · subject · grade · report card · final school exam</small></div>
+        <div class="ig-card c-yes"><b>🎓 Studium</b><p>der Student / die Studentin · studieren · die Universität · der Professor / die Professorin · die Vorlesung</p><small>university student · to study (at university) · university · professor · lecture</small></div>
+        <div class="ig-card c-why"><b>🔧 Ausbildung und Arbeit</b><p>der / die Auszubildende · die Lehre · die Berufsschule · ein Praktikum machen · der Mitarbeiter / die Mitarbeiterin</p><small>trainee · apprenticeship · vocational school · to do an internship · colleague, employee</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">3 · Berufe und Pläne <span class="en">Jobs and plans (W3 CW)</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card"><b>🩺 Krankenschwester werden</b><p>Lisa möchte Krankenschwester werden, weil sie Menschen helfen will.</p><small>to become a nurse</small></div>
+        <div class="ig-card"><b>💻 Informatik studieren</b><p>Paul will Informatik studieren, weil er Computer liebt.</p><small>to study computer science</small></div>
+        <div class="ig-card"><b>🎨 Grafik studieren</b><p>Julia möchte Grafik studieren, weil sie gern zeichnet.</p><small>to study graphic design</small></div>
+        <div class="ig-card"><b>🛒 als Verkäufer arbeiten</b><p>Tim möchte als Verkäufer arbeiten, weil er gern mit Kunden spricht.</p><small>to work as a salesperson</small></div>
+        <div class="ig-card"><b>👶 als Au-pair in England</b><p>Sarah plant, als Au-pair in England zu arbeiten.</p><small>to work as an au pair in England</small></div>
+        <div class="ig-card"><b>✈️ durch Südamerika reisen</b><p>Jonas will durch Südamerika reisen.</p><small>to travel through South America</small></div>
+        <div class="ig-card"><b>🧓 Altenpfleger / Altenpflegerin</b><p>Anna möchte Altenpflegerin werden.</p><small>elderly care worker</small></div>
+        <div class="ig-card"><b>🏨 Hotelkaufmann / Hotelkauffrau</b><p>Leon macht eine Ausbildung als Hotelkaufmann.</p><small>hotel management assistant</small></div>
+        <div class="ig-card"><b>🎪 auf Messen jobben</b><p>Nina jobbt auf Messen und verdient dort Geld.</p><small>to work temporarily at trade fairs</small></div>
+        <div class="ig-card"><b>⚕️ Medizin studieren</b><p>David will Medizin studieren, weil er Arzt werden will.</p><small>to study medicine</small></div>
+        <div class="ig-card"><b>📰 Grafikerin bei einer Zeitschrift</b><p>Laura arbeitet als Grafikerin bei einer Zeitschrift.</p><small>graphic designer at a magazine</small></div>
+        <div class="ig-card c-joy"><b>♀ ♂ Männlich und weiblich</b><p>der Altenpfleger → die Altenpflegerin · der Grafiker → die Grafikerin · der Verkäufer → die Verkäuferin · der Hotelkaufmann → die Hotelkauffrau · die Krankenschwester</p><small>Most jobs add -in for women. Kaufmann becomes Kauffrau. (The W3 CW worksheet uses the male forms Altenpfleger and Hotelkaufmann.)</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">4 · Grammatik: Pläne begründen <span class="en">weil (reason) and um … zu (purpose)</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card c-why"><b>weil = because (Grund)</b><p>Paul will Informatik studieren, weil er Computer <mark>liebt</mark>.</p><small>The conjugated verb goes to the end.</small></div>
+        <div class="ig-card c-offer"><b>um … zu = in order to (Ziel)</b><p>Er will Informatik studieren, um Programmierer <mark>zu werden</mark>.</p><small>No subject after um. zu + infinitive at the end.</small></div>
+        <div class="ig-card"><b>planen, … zu …</b><p>Sarah plant, als Au-pair in England <mark>zu arbeiten</mark>.</p><small>zu + infinitive at the end.</small></div>
+        <div class="ig-card"><b>werden</b><p>Ich möchte Arzt <mark>werden</mark>. · Lisa will Krankenschwester <mark>werden</mark>.</p><small>werden = to become. With möchte / will the infinitive goes to the end.</small></div>
+      </div>
+      <div class="ig-cmp">
+        <div class="bad"><b>❌ Falsch</b>Er studiert Informatik, um er Programmierer zu werden.</div>
+        <div class="good"><b>✅ Richtig</b>Er studiert Informatik, um Programmierer <u>zu werden</u>.</div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">5 · Schulzeit: das Präteritum <span class="en">Talking about the past (Schule – eine schöne Zeit?)</span></h3>
+      <div class="ig-cards">
+        <div class="ig-card"><b>Modalverben im Präteritum</b>
+          <table class="ig-tbl"><tr><th>Infinitiv</th><th>ich / er, sie</th><th>wir</th><th>Beispiel</th></tr>
+          <tr><td>wollen</td><td>wollte</td><td>wollten</td><td>Ich wollte immer erwachsen sein.</td></tr>
+          <tr><td>können</td><td>konnte</td><td>konnten</td><td>Ich konnte ausschlafen!</td></tr>
+          <tr><td>müssen</td><td>musste</td><td>mussten</td><td>Ich musste jeden Tag um sechs Uhr aufstehen.</td></tr>
+          <tr><td>dürfen</td><td>durfte</td><td>durften</td><td>Man durfte keinen Fehler machen.</td></tr>
+          <tr><td>sollen</td><td>sollte</td><td>sollten</td><td>Wir sollten jeden Tag 30 Wörter lernen.</td></tr></table>
+          <small>Past forms have no umlaut: konnte, musste, durfte.</small></div>
+        <div class="ig-card c-joy"><b>sein und haben</b><p>sein → ich <mark>war</mark> · haben → ich <mark>hatte</mark></p><p>Die Schulzeit war schön. · Ich hatte so viel Freizeit.</p><small>was · had</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="ig-h">6 · Schule – und dann? <span class="en">One path after school (exercise 3b)</span></h3>
+      <div class="ig-steps"><ol>
+        <li><b>Jobben</b> Nach der Schule habe ich in einem Café als Kellner gejobbt.</li>
+        <li><b>Ausbildung</b> Aber dann habe ich eine Ausbildung angefangen – zum Techniker.</li>
+        <li><b>Warum gut?</b> Das gefällt mir gut, weil ich viel lerne und die Kollegen nett sind.</li>
+        <li><b>Zukunft</b> Die Ausbildung dauert drei Jahre. In einem halben Jahr bin ich fertig. Hoffentlich kann ich dann bei der Firma bleiben.</li>
+      </ol></div>
+      <div class="ig-cards" style="margin-top:12px">
+        <div class="ig-card c-yes"><b>📻 Christian fand gut</b><p>Schulausflüge · die Pausen und Freunde in der Schule · die Ferien</p><small>school trips · breaks and friends · holidays</small></div>
+        <div class="ig-card c-no"><b>📻 Christian fand nicht gut</b><p>Sprachen · Hausaufgaben · das Essen in der Schulkantine</p><small>languages · homework · food in the school canteen</small></div>
+      </div>
+    </section>
+
+    <section class="ig-steps">
+      <h3 class="ig-h">7 · Exit Ticket <span class="en">Your turn</span></h3>
+      <ol>
+        <li><b>Mein Plan</b> Ich möchte Informatik studieren, weil ich Computer liebe.</li>
+        <li><b>Drei neue Wörter</b> die Lehre · das Zeugnis · die Vorlesung</li>
+      </ol>
+    </section>
+
+    <div class="actions"><button type="button" class="btn" data-tab="quiz">Jetzt üben: Quiz →</button></div>
+    <p class="hint">Hinweis: Dieses Kapitel steht nicht auf der Themenliste für Quiz 1 – zuerst Lektion 3 lernen.</p>
+  </div>`,
+  groups: [
+    {
+      id: "w3cw", title: "W3 CW · Übung zum Wortschatz (Nach der Schulzeit)", src: "W3 CW · 11 Lücken",
+      instr: "Wähle den passenden Ausdruck für jede Lücke.",
+      items: [
+        { type:"gap", q:"1. Lisa möchte später ___, weil sie Menschen helfen und im Krankenhaus arbeiten will.", gaps:[{opts:"K2W", ans:["Krankenschwester werden"]}] },
+        { type:"gap", q:"2. Paul interessiert sich sehr für Computer. Er will ___, um Programmierer zu werden.", gaps:[{opts:"K2W", ans:["Informatik studieren"]}] },
+        { type:"gap", q:"3. Julia ist sehr kreativ. Sie möchte ___, weil sie gern zeichnet und gestaltet.", gaps:[{opts:"K2W", ans:["Grafik studieren"]}] },
+        { type:"gap", q:"4. Tim hat Spaß am Umgang mit Kunden. Er möchte ___, vielleicht in einem Elektronikgeschäft.", gaps:[{opts:"K2W", ans:["als Verkäufer arbeiten"]}] },
+        { type:"gap", q:"5. Sarah liebt Kinder und möchte ein Jahr im Ausland verbringen. Sie plant, ___ zu arbeiten.", gaps:[{opts:"K2W", ans:["als Au-pair in England"]}] },
+        { type:"gap", q:"6. Jonas liebt es, zu reisen und neue Kulturen zu entdecken. Nach der Schule will er ___.", gaps:[{opts:"K2W", ans:["durch Südamerika reisen"]}] },
+        { type:"gap", q:"7. Anna arbeitet gern mit älteren Menschen. Sie möchte ___ werden.", gaps:[{opts:"K2W", ans:["Altenpfleger"]}], expl:"Für eine Frau eigentlich: Altenpflegerin. Das Arbeitsblatt benutzt die männliche Form." },
+        { type:"gap", q:"8. Leon interessiert sich für Hotels und Reisen. Er macht eine Ausbildung als ___.", gaps:[{opts:"K2W", ans:["Hotelkaufmann"]}] },
+        { type:"gap", q:"9. Nina hilft gern auf Veranstaltungen und verdient dort Geld. Sie möchte ___.", gaps:[{opts:"K2W", ans:["auf Messen jobben"]}] },
+        { type:"gap", q:"10. David studiert hart, weil er Arzt werden will. Er will ___.", gaps:[{opts:"K2W", ans:["Medizin studieren"]}] },
+        { type:"gap", q:"11. Laura hat eine Stelle als ___, wo sie die Layouts für Artikel und Bilder gestaltet.", gaps:[{opts:"K2W", ans:["Grafikerin bei einer Zeitschrift"]}] }
+      ]
+    },
+    {
+      id: "k2wort", title: "Wortschatz: Schule, Studium, Ausbildung", src: "Study Guide · Kapitel 2",
+      instr: "Was bedeutet das Wort auf Englisch?",
+      items: [
+        { type:"mc", q:"das Zeugnis", opts:["report card, certificate","lecture","subject"], ans:0 },
+        { type:"mc", q:"die Vorlesung", opts:["vocational school","lecture","lesson at school"], ans:1 },
+        { type:"mc", q:"die Lehre", opts:["teacher","apprenticeship","grade"], ans:1 },
+        { type:"mc", q:"das Abitur", opts:["final school exam","internship","report card"], ans:0 },
+        { type:"mc", q:"das Fach", opts:["subject","class","grade"], ans:0 },
+        { type:"mc", q:"die Note", opts:["note, letter","grade","lecture"], ans:1 },
+        { type:"mc", q:"die Berufsschule", opts:["university","vocational school","primary school"], ans:1 },
+        { type:"mc", q:"der / die Auszubildende", opts:["trainee, apprentice","university student","professor"], ans:0 },
+        { type:"mc", q:"ein Praktikum machen", opts:["to practise sport","to do an internship","to take an exam"], ans:1 },
+        { type:"mc", q:"der Unterricht", opts:["lessons, teaching","school trip","break"], ans:0 },
+        { type:"mc", q:"der Mitarbeiter / die Mitarbeiterin", opts:["classmate","colleague, employee","customer"], ans:1 },
+        { type:"mc", q:"studieren", opts:["to study at university","to do homework","to teach"], ans:0, expl:"studieren = an der Universität. lernen = für die Schule / eine Prüfung." }
+      ]
+    },
+    {
+      id: "k2plan", title: "Pläne begründen: weil und um … zu", src: "Study Guide · Kapitel 2",
+      instr: "Welcher Satz ist richtig?",
+      items: [
+        { type:"mc", q:"Paul will Informatik studieren, …", opts:["weil er liebt Computer.","weil er Computer liebt.","weil Computer er liebt."], ans:1, expl:"weil → Verb am Ende." },
+        { type:"mc", q:"Er will Informatik studieren, …", opts:["um Programmierer zu werden.","um er Programmierer wird.","um zu werden Programmierer."], ans:0, expl:"um … zu + Infinitiv am Ende, kein Subjekt." },
+        { type:"mc", q:"Lisa möchte Krankenschwester werden, …", opts:["weil sie will Menschen helfen.","weil sie Menschen helfen will.","weil will sie Menschen helfen."], ans:1 },
+        { type:"mc", q:"Sarah plant, …", opts:["als Au-pair in England zu arbeiten.","als Au-pair in England arbeiten zu.","zu arbeiten als Au-pair in England."], ans:0 },
+        { type:"mc", q:"weil oder um … zu? David studiert Medizin, ___ Arzt zu werden.", opts:["weil","um"], ans:1, expl:"zu werden am Ende → um … zu (Ziel)." },
+        { type:"mc", q:"weil oder um … zu? Julia möchte Grafik studieren, ___ sie gern zeichnet.", opts:["weil","um"], ans:0, expl:"Subjekt (sie) + Verb am Ende → weil (Grund)." },
+        { type:"mc", q:"Eine Frau, die mit älteren Menschen arbeitet, ist …", opts:["Altenpfleger","Altenpflegerin","Altenpflegin"], ans:1 },
+        { type:"mc", q:"Eine Frau mit Leons Beruf ist …", opts:["Hotelkaufmann","Hotelkauffrau","Hotelkaufmännin"], ans:1, expl:"Kaufmann → Kauffrau" }
+      ]
+    },
+    {
+      id: "k2praet", title: "Schulzeit: Präteritum", src: "Study Guide · Schule – eine schöne Zeit?",
+      instr: "Wähle die richtige Form im Präteritum (Vergangenheit).",
+      items: [
+        { type:"mc", q:"Ich ___ (müssen) jeden Tag um sechs Uhr aufstehen.", opts:["muss","musste","müsste"], ans:1, expl:"müssen → musste (ohne Umlaut)" },
+        { type:"mc", q:"Ich ___ (können) in den Ferien ausschlafen!", opts:["konnte","könnte","kann"], ans:0 },
+        { type:"mc", q:"Man ___ (dürfen) keinen Fehler machen.", opts:["darf","dürfte","durfte"], ans:2 },
+        { type:"mc", q:"Ich ___ (wollen) immer erwachsen sein.", opts:["wollte","will","wollten"], ans:0 },
+        { type:"mc", q:"Wir ___ (sollen) jeden Tag 30 Wörter lernen.", opts:["sollte","sollten","sollen"], ans:1, expl:"wir → sollten" },
+        { type:"mc", q:"Ich ___ (haben) so viel Freizeit.", opts:["hatte","habe","hätte"], ans:0 },
+        { type:"mc", q:"Die Schulzeit ___ (sein) schön.", opts:["ist","war","wäre"], ans:1 },
+        { type:"mc", q:"Wir ___ (müssen) viele Hausaufgaben machen.", opts:["mussten","musste","müssen"], ans:0 }
+      ]
+    },
+    {
+      id: "k23b", title: "Schule – und dann? (Übung 3b)", src: "Kapitel 2 · Übung 3b",
+      instr: "Welches Ende (A–G) passt zum Satzanfang?",
+      items: [
+        { type:"mc", q:"1. Nach der Schule habe ich …", opts:"K2B", ans:4 },
+        { type:"mc", q:"2. Aber dann habe ich …", opts:"K2B", ans:0 },
+        { type:"mc", q:"3. Ich mache eine Ausbildung …", opts:"K2B", ans:5 },
+        { type:"mc", q:"4. Das gefällt mir gut, …", opts:"K2B", ans:6 },
+        { type:"mc", q:"5. Die Ausbildung dauert …", opts:"K2B", ans:3 },
+        { type:"mc", q:"6. In einem halben Jahr …", opts:"K2B", ans:2 },
+        { type:"mc", q:"7. Hoffentlich kann ich dann …", opts:"K2B", ans:1 }
+      ]
+    },
+    {
+      id: "k2radio", title: "Radiosendung über Christian", src: "Kapitel 2 · Hörtext (im Unterricht) – Lösung von der Folie",
+      instr: "Was fand Christian an der Schule gut? Lies vorher Abschnitt 6 im Tab „Lernen“.",
+      items: [
+        { type:"tf", q:"Christian fand Schulausflüge gut.", ans:"R" },
+        { type:"tf", q:"Christian fand Sprachen gut.", ans:"F" },
+        { type:"tf", q:"Christian fand die Pausen und die Freunde in der Schule gut.", ans:"R" },
+        { type:"tf", q:"Christian fand Hausaufgaben gut.", ans:"F" },
+        { type:"tf", q:"Christian fand die Ferien gut.", ans:"R" },
+        { type:"tf", q:"Christian fand das Essen in der Schulkantine gut.", ans:"F" }
+      ]
+    },
+    {
+      id: "k2bonus", title: "Study Guide · Bonusfragen", src: "Study Guide · Probe-Quiz 2, Fragen 33–36",
+      instr: "Wähle die richtige Antwort.",
+      items: [
+        { type:"mc", q:"33. Lisa will Menschen helfen und im Krankenhaus arbeiten. Sie möchte ___ werden.", opts:["Verkäuferin","Krankenschwester","Grafikerin"], ans:1 },
+        { type:"mc", q:"34. Paul interessiert sich für Computer. Er will ___.", opts:["Informatik studieren","Medizin studieren","auf Messen jobben"], ans:0 },
+        { type:"mc", q:"35. Ich ___ (müssen) jeden Tag um sechs Uhr aufstehen. (Präteritum)", opts:["muss","musste","mussten"], ans:1 },
+        { type:"mc", q:"36. Jonas liebt es zu reisen. Nach der Schule will er ___.", opts:["durch Südamerika reisen","als Verkäufer arbeiten","Grafik studieren"], ans:0 }
+      ]
+    }
+  ],
+  tasks: [
+    { title:"Exit Ticket: Mein Plan", src:"Kapitel 2 · Folie 15", text:"Schreib einen Satz über deinen Plan nach der Schule mit weil. Beispiel: Ich möchte Informatik studieren, weil ich Computer liebe.\nSchreib drei neue Wörter über Berufe oder Schule. Beispiel: die Lehre, das Zeugnis, die Vorlesung.", start:"Mein Plan: Ich möchte \nDrei neue Wörter: " }
   ]
 }
 ];
