@@ -31,32 +31,34 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #home .chipb:hover{background:#59404e;color:#f2dabd}
 #home .chipb:focus-visible,#home button:focus-visible{outline:4px solid #8c5862;outline-offset:3px}
 /* main menu */
-#home .hubs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-#home .big{border:0;padding:0;text-align:left;cursor:pointer;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;background:#f2dabd;color:#59404e;box-shadow:0 0 0 2px #59404e,0 16px 0 -4px rgba(89,64,78,.25);transition:transform .15s}
-#home .big:hover{transform:translateY(-4px)}
-#home .band{height:210px;position:relative;overflow:hidden;display:grid;place-items:center;padding:18px}
-#home .big.story .band{background:#8c5862}
-#home .big.gram .band{background:#688c78}
-#home .band .vocabart{background:none;width:100%;height:100%;padding:0}
-#home .bricks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:420px}
-#home .bricks span{background:#f2dabd;color:#59404e;border-radius:10px;padding:10px 12px;font-family:var(--h-display);font-weight:700;font-size:1.15rem}
-#home .bricks span.k{background:#da9995}
-#home .bricks span.v{background:#59404e;color:#f2dabd;box-shadow:0 0 0 3px #f2dabd}
-#home .bricks em{flex-basis:100%;text-align:center;font-style:normal;color:#f2dabd;font-weight:800;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
-#home .bbody{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-#home .bbody h2{font-size:2rem}
+#home .hubs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#home .big{border:0;padding:0;text-align:left;cursor:pointer;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:#f2dabd;color:#59404e;box-shadow:0 0 0 3px #59404e,0 14px 0 -2px rgba(89,64,78,.22);transition:transform .2s,box-shadow .2s}
+#home .big:hover{transform:translateY(-6px);box-shadow:0 0 0 3px #59404e,0 22px 0 -2px rgba(89,64,78,.22)}
+#home .big .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#da9995}
+#home .big .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+#home .big:hover .pic img{transform:scale(1.05)}
+#home .kick{position:absolute;left:14px;bottom:14px;background:#59404e;color:#f2dabd;font-weight:800;font-size:.85rem;letter-spacing:.03em;padding:6px 12px;border-radius:999px;box-shadow:0 0 0 2px #f2dabd}
+#home .big.story .kick{background:#8c5862}
+#home .big.gram .kick{background:#688c78;color:#f2dabd}
+#home .bbody{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1;border-top:3px solid #59404e}
+#home .bbody h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1}
 #home .bbody .en{color:#8c5862;font-weight:800}
-#home .bbody p{margin:4px 0 10px;font-weight:600}
-#home .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-#home .tags span{border:2px solid #da9995;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem}
-#home .cta{align-self:flex-start;margin-top:auto;background:#59404e;color:#f2dabd;border-radius:999px;padding:10px 22px;font-weight:800;font-size:1.02rem}
+#home .feats{list-style:none;margin:6px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#home .feats li{border:2px solid #da9995;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.9rem}
+#home .feats b{font-family:var(--h-display);font-size:1.15rem;margin-right:4px;color:#8c5862}
+#home .big.gram .feats b{color:#688c78}
+#home .cta{align-self:flex-start;margin-top:auto;background:#59404e;color:#f2dabd;border-radius:999px;padding:12px 24px;font-weight:800;font-size:1.05rem;display:inline-flex;gap:8px;align-items:center}
+#home .cta i{font-style:normal;transition:transform .2s}
+#home .big:hover .cta i,#home .testbar:hover .cta i{transform:translateX(4px)}
 #home .big.story .cta{background:#8c5862}
-#home .testbar{margin-top:22px;width:100%;border:0;cursor:pointer;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:22px;background:#59404e;color:#f2dabd;text-align:left;transition:transform .15s}
-#home .testbar:hover{transform:translateY(-3px)}
-#home .testbar .ti{width:58px;height:58px;border-radius:16px;background:#da9995;display:grid;place-items:center;font-size:30px;flex:0 0 auto}
-#home .testbar b{display:block;font-family:var(--h-display);font-size:1.5rem}
-#home .testbar small{display:block;color:#da9995;font-weight:700;font-size:.95rem}
-#home .testbar .arr{margin-left:auto;font-size:1.6rem;font-weight:800}
+#home .big.gram .cta{background:#688c78}
+#home .testbar{margin-top:24px;width:100%;border:0;cursor:pointer;display:flex;align-items:center;gap:22px;padding:16px 24px 16px 16px;border-radius:28px;background:#59404e;color:#f2dabd;text-align:left;box-shadow:0 14px 0 -2px rgba(89,64,78,.22);transition:transform .2s}
+#home .testbar:hover{transform:translateY(-4px)}
+#home .testbar .ti{width:108px;height:108px;flex:0 0 auto;display:block}
+#home .testbar .tt{flex:1}
+#home .testbar b{display:block;font-family:var(--h-display);font-size:1.8rem;line-height:1.1}
+#home .testbar small{display:block;color:#da9995;font-weight:700;font-size:1rem;margin-top:4px;max-width:60ch}
+#home .testbar .cta{background:#da9995;color:#59404e;margin-top:0;align-self:center;flex:0 0 auto}
 /* hub pages */
 #home .hubhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 #home .back{border:2px solid #59404e;background:#f2dabd;color:#59404e;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:var(--h-body)}
@@ -92,7 +94,8 @@ body{background:#f2dabd;font-family:var(--h-body)}
 @media (max-width:640px){ #home #hubLektionen,#home #hubAkte{grid-template-columns:1fr} }
 @media (max-width:760px){ #home .hubs,#home .doors{grid-template-columns:1fr} #home .band{height:200px} #home::before{display:none}
   #home .band .vocabart{grid-template-columns:repeat(2,1fr);gap:8px} #home .band .vt span{font-size:22px} }
-@media (max-width:480px){ #home .vocabart{gap:6px;padding:10px} #home .vt{font-size:.68rem;padding:2px;text-align:center;overflow-wrap:anywhere} #home .testbar{gap:12px;padding:14px} #home .testbar b{font-size:1.25rem} }
+@media (max-width:480px){ #home .vocabart{gap:6px;padding:10px} #home .vt{font-size:.68rem;padding:2px;text-align:center;overflow-wrap:anywhere} }
+@media (max-width:640px){ #home .testbar{flex-wrap:wrap;gap:14px;padding:16px} #home .testbar .ti{width:76px;height:76px} #home .testbar b{font-size:1.4rem} #home .testbar .cta{width:100%;justify-content:center} #home .bbody{padding:16px 18px 20px} }
 /* home buttons inside the two parts */
 #learnApp .homebtn{background:var(--tape)!important;color:var(--ink)!important}
 #learnApp,#bookApp{min-height:100vh}
@@ -604,7 +607,7 @@ body{background:#f2dabd;font-family:var(--h-body)}
   <div class="hwrap">
     <div class="hhead">
       <div class="hlogo" aria-hidden="true">🔎</div>
-      <div><h1>Deutsch · Klasse 8</h1><div class="hsub">Geschichte · Grammatik · Test</div></div>
+      <div><h1>Deutsch · Klasse 8</h1><div class="hsub">Hallo! Was möchtest du heute lernen? · What do you want to learn today?</div></div>
       <a class="chipb" href="/auth/logout" style="margin-left:auto">🚪 Abmelden · Log out</a>
     </div>
 
@@ -612,37 +615,28 @@ body{background:#f2dabd;font-family:var(--h-body)}
     <div id="hubMain">
       <div class="hubs">
         <button type="button" class="big story" data-go="hub:geschichte">
-          <div class="band" aria-hidden="true">
-            <div class="dart vocabart">
-              <div class="vt"><span>🕵️</span><b>der</b>Kommissar</div>
-              <div class="vt die"><span>👔</span><b>die</b>Krawatte</div>
-              <div class="vt das"><span>🤫</span><b>das</b>Geheimnis</div>
-              <div class="vt v"><span>💨</span><b>Verb</b>verschwinden</div>
-            </div>
-          </div>
+          <div class="pic"><img src="img/home-story.webp" alt="Vermisst-Plakat: Erich ist verschwunden" width="1200" height="672"><span class="kick">📖 Geschichte · Story</span></div>
           <div class="bbody">
-            <h2>📖 Geschichte</h2>
-            <div class="en">Story · Erich ist verschwunden</div>
-            <div class="tags"><span>Akt 1</span><span>Akt 2</span><span>Wortschatz-Karten</span><span>Bilderbuch</span><span>Video</span></div>
-            <span class="cta">Geschichte öffnen →</span>
+            <h2>Erich ist verschwunden</h2>
+            <div class="en">Ein Krimi in zwei Akten – lies, hör zu und übe.</div>
+            <ul class="feats"><li><b>2</b> Akte mit Video</li><li><b>316</b> Wortschatz-Karten</li><li><b>34</b> Bilder im Bilderbuch</li></ul>
+            <span class="cta">Geschichte öffnen <i aria-hidden="true">→</i></span>
           </div>
         </button>
         <button type="button" class="big gram" data-go="hub:grammatik">
-          <div class="band" aria-hidden="true">
-            <div class="bricks"><span>Ich kann nicht kommen</span><span class="k">, weil</span><span>ich Training</span><span class="v">habe.</span><em>Verb am Ende</em></div>
-          </div>
+          <div class="pic"><img src="img/home-gram.webp" alt="Tafel mit der, die, das und einem weil-Satz: Verb am Ende" width="1200" height="672"><span class="kick">🔤 Grammatik · Grammar</span></div>
           <div class="bbody">
-            <h2>📐 Grammatik</h2>
-            <div class="en">Grammar · Lektion 1–4</div>
-            <div class="tags"><span>Sich verabreden</span><span>weil</span><span>Einladungen</span><span>Nach der Schulzeit</span></div>
-            <span class="cta">Grammatik öffnen →</span>
+            <h2>Deutsche Grammatik</h2>
+            <div class="en">der · die · das, weil-Sätze, Einladungen und mehr.</div>
+            <ul class="feats"><li><b>4</b> Lektionen</li><li><b>Lernen</b> mit Bildern</li><li><b>300+</b> Übungen</li></ul>
+            <span class="cta">Grammatik öffnen <i aria-hidden="true">→</i></span>
           </div>
         </button>
       </div>
       <button type="button" class="testbar" data-go="learn:pruefung">
-        <span class="ti" aria-hidden="true">📝</span>
-        <span><b>Test · Prüfung</b><small>Eigene Prüfung aus allen Lektionen – mit Bericht und Fehler-Wiederholung</small></span>
-        <span class="arr" aria-hidden="true">→</span>
+        <img class="ti" src="img/home-test.webp" alt="" width="360" height="360">
+        <span class="tt"><b>Test · Prüfung</b><small>Wähle Lektionen, mach deine eigene Prüfung, sieh deinen Bericht und wiederhole deine Fehler.</small></span>
+        <span class="cta">Test starten <i aria-hidden="true">→</i></span>
       </button>
     </div>
 
@@ -683,7 +677,7 @@ body{background:#f2dabd;font-family:var(--h-body)}
 
     <!-- Grammatik hub -->
     <div id="hubGrammatik" hidden>
-      <div class="hubhead"><button type="button" class="back" data-go="home">← Zurück</button><div><h2>📐 Grammatik</h2><div class="en">Grammar · Kapitel 1 und 2</div></div></div>
+      <div class="hubhead"><button type="button" class="back" data-go="home">← Zurück</button><div><h2>🔤 Grammatik</h2><div class="en">Grammar · Kapitel 1 und 2</div></div></div>
       <div class="units2" id="hubLektionen"></div>
     </div>
 
@@ -699,7 +693,7 @@ body{background:#f2dabd;font-family:var(--h-body)}
     <nav class="units" id="units" aria-label="Lerneinheiten"></nav>
     <button class="notesbtn homebtn" type="button" data-go="home">🏠 Home</button>
     <button class="notesbtn" type="button" data-go="hub:geschichte">📖 Geschichte</button>
-    <button class="notesbtn" type="button" data-go="hub:grammatik">📐 Grammatik</button>
+    <button class="notesbtn" type="button" data-go="hub:grammatik">🔤 Grammatik</button>
     <button class="notesbtn" type="button" data-go="learn:pruefung">📝 Test</button>
     <button class="notesbtn" id="notesbtn" type="button">⚑ Hinweise</button>
     <a class="notesbtn" href="/auth/logout" style="text-decoration:none">🚪 Abmelden</a>
@@ -729,7 +723,7 @@ body{background:#f2dabd;font-family:var(--h-body)}
   <button class="tb" type="button" id="btnFull">⛶ Vollbild</button>
   <button class="tb" type="button" id="btnNotes">⚑ Hinweise</button>
   <button class="tb" type="button" data-go="hub:geschichte">📖 Geschichte</button>
-  <button class="tb" type="button" data-go="hub:grammatik">📐 Grammatik</button>
+  <button class="tb" type="button" data-go="hub:grammatik">🔤 Grammatik</button>
   <button class="tb" type="button" data-go="learn:pruefung">📝 Test</button>
   <a class="tb" href="/auth/logout" style="text-decoration:none">🚪 Abmelden</a>
 </div>
@@ -842,7 +836,7 @@ const UNITS = [
       ["👷","der","Ingenieur","engineer"],
       ["🧑‍🤝‍🧑","der","Schulkamerad","classmate"],
       ["😟","die","Sorge","worry","Pl. die Sorgen"],
-      ["📐","das","Projekt","project"],
+      ["🔤","das","Projekt","project"],
       ["⚙️","die","Maschine","machine"],
       ["🤫","das","Geheimnis","secret","Pl. die Geheimnisse"],
       ["👤","der","Kopf","head"],
@@ -3031,7 +3025,7 @@ function render(){
   const app = $("#app");
   app.innerHTML = `
     <section class="hero">
-      <span class="kicker">${u.gram ? "📐 Grammatik · Lektion" : "Lerneinheit"} ${u.num} · ${esc(u.pages)}</span>
+      <span class="kicker">${u.gram ? "🔤 Grammatik · Lektion" : "Lerneinheit"} ${u.num} · ${esc(u.pages)}</span>
       <h2>${esc(u.titleDe)}</h2>
       <div class="en">${esc(u.titleEn)}</div>
     </section>
