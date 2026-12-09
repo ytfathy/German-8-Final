@@ -1,1 +1,4 @@
 node_modules
+# working folders for ads and lesson videos (sources, frames, audio) – not part of the website
+IEE-Ads/
+lesson-videos/
