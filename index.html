@@ -238,6 +238,9 @@ body{background:#f2dabd;font-family:var(--h-body)}
 #learnApp .ghead h3{font-size:1.25rem;flex:1 1 300px}
 #learnApp .src{font-size:.75rem;font-weight:800;background:var(--ink);color:#f2dabd;border-radius:6px;padding:2px 8px;white-space:nowrap}
 #learnApp .instr{color:var(--muted);font-weight:600;margin:0 0 10px;max-width:75ch}
+#learnApp .gaudio{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;max-width:75ch}
+#learnApp .gaudio span{font-weight:800}
+#learnApp .gaudio audio{flex:1 1 260px;min-width:0;height:40px}
 #learnApp .reading{background:var(--warnbg);border-left:5px solid var(--tape);padding:10px 14px;border-radius:10px;margin-bottom:10px;max-width:75ch;white-space:pre-line}
 /* Lernen: infographic (grammar lessons) */
 #learnApp .ig{display:flex;flex-direction:column;gap:26px}
@@ -1439,6 +1442,10 @@ const OPTS = {
   HW8: ["Uhr","Lust","weil","Einladung","leider","mitbringen","gern"],
   POS10: ["1","2","3","4","5","6","7","8","9","10"],
   POS4: ["1","2","3","4"],
+  K2C: ["Schule","Studium","Ausbildung / Beruf"],
+  K2D: ["Informatik studieren","Krankenschwester","Grafikerin bei einer Zeitschrift","als Verkäufer arbeiten","Altenpfleger","Hotelkaufmann","Au-pair in England","Grafik studieren","durch Südamerika reisen","auf Messen jobben","Medizin studieren"],
+  K2A: ["A · Kati Grubens","B · Anna Keindl","C · Liam Davis","D · Emin Özer"],
+  K2R: ["😊 hat ihm gefallen","☹️ hat ihm nicht gefallen","— kommt nicht vor"],
   K2W: ["Krankenschwester werden","Informatik studieren","Grafik studieren","als Verkäufer arbeiten","als Au-pair in England","durch Südamerika reisen","Altenpfleger","Hotelkaufmann","auf Messen jobben","Medizin studieren","Grafikerin bei einer Zeitschrift"],
   K2B: ["A · eine Ausbildung angefangen.","B · bei der Firma bleiben.","C · bin ich fertig.","D · drei Jahre.","E · in einem Café als Kellner gejobbt.","F · zum Techniker.","G · weil ich viel lerne und die Kollegen nett sind."],
   POS7: ["1","2","3","4","5","6","7"],
@@ -2295,6 +2302,44 @@ const GRAMMAR = [
       ]
     },
     {
+      id: "k21a", title: "Übung 1a: Schule, Studium oder Ausbildung?", src: "Kapitel 2 · Übung 1a",
+      instr: "Wo passt das Wort? (Das Fach, die Note und das Zeugnis passen überall – sie sind hier nicht dabei.)",
+      items: [
+        { type:"mc", q:"der Lehrer / die Lehrerin", opts:"K2C", ans:0 },
+        { type:"mc", q:"der Schüler / die Schülerin", opts:"K2C", ans:0 },
+        { type:"mc", q:"die Klasse", opts:"K2C", ans:0 },
+        { type:"mc", q:"der Unterricht", opts:"K2C", ans:0 },
+        { type:"mc", q:"das Abitur", opts:"K2C", ans:0 },
+        { type:"mc", q:"der Student / die Studentin", opts:"K2C", ans:1 },
+        { type:"mc", q:"studieren", opts:"K2C", ans:1 },
+        { type:"mc", q:"die Universität", opts:"K2C", ans:1 },
+        { type:"mc", q:"der Professor / die Professorin", opts:"K2C", ans:1 },
+        { type:"mc", q:"die Vorlesung", opts:"K2C", ans:1 },
+        { type:"mc", q:"der / die Auszubildende", opts:"K2C", ans:2 },
+        { type:"mc", q:"die Lehre", opts:"K2C", ans:2 },
+        { type:"mc", q:"die Berufsschule", opts:"K2C", ans:2 },
+        { type:"mc", q:"ein Praktikum machen", opts:"K2C", ans:2 },
+        { type:"mc", q:"der Mitarbeiter / die Mitarbeiterin", opts:"K2C", ans:2 }
+      ]
+    },
+    {
+      id: "k2def", title: "Wer macht was? Berufe und Pläne erklärt", src: "Präsentation Kapitel 2 · Vokabeln",
+      instr: "Lies die Erklärung und wähle den passenden Beruf oder Plan.",
+      items: [
+        { type:"gap", q:"___: Sie arbeitet im Krankenhaus und kümmert sich um Patienten.", gaps:[{opts:"K2D", ans:["Krankenschwester"]}] },
+        { type:"gap", q:"___: Sie gestaltet die Seiten mit Bildern und Texten.", gaps:[{opts:"K2D", ans:["Grafikerin bei einer Zeitschrift"]}] },
+        { type:"gap", q:"Ich möchte ___ – in einem Modegeschäft Kunden beraten.", gaps:[{opts:"K2D", ans:["als Verkäufer arbeiten"]}] },
+        { type:"gap", q:"___: Er hilft älteren Menschen im Alltag, zum Beispiel beim Essen oder Spazierengehen.", gaps:[{opts:"K2D", ans:["Altenpfleger"]}] },
+        { type:"gap", q:"___: Er organisiert Reservierungen und kümmert sich um Gäste im Hotel.", gaps:[{opts:"K2D", ans:["Hotelkaufmann"]}] },
+        { type:"gap", q:"Ich war ein Jahr als ___ und habe dort auf Kinder aufgepasst.", gaps:[{opts:"K2D", ans:["Au-pair in England"]}] },
+        { type:"gap", q:"Ich will ___, weil ich Computer liebe und später Programmierer werden möchte.", gaps:[{opts:"K2D", ans:["Informatik studieren"]}] },
+        { type:"gap", q:"Ich möchte ___, weil ich gerne zeichne und kreativ bin.", gaps:[{opts:"K2D", ans:["Grafik studieren"]}] },
+        { type:"gap", q:"Nach dem Abi möchte ich ___ und neue Kulturen kennenlernen.", gaps:[{opts:"K2D", ans:["durch Südamerika reisen"]}] },
+        { type:"gap", q:"Ich möchte ___ und beim Aufbau der Stände helfen.", gaps:[{opts:"K2D", ans:["auf Messen jobben"]}] },
+        { type:"gap", q:"Sie will ___, um später Ärztin zu werden.", gaps:[{opts:"K2D", ans:["Medizin studieren"]}] }
+      ]
+    },
+    {
       id: "k2plan", title: "Pläne begründen: weil und um … zu", src: "Study Guide · Kapitel 2",
       instr: "Welcher Satz ist richtig?",
       items: [
@@ -2323,6 +2368,26 @@ const GRAMMAR = [
       ]
     },
     {
+      id: "k23a", title: "Übung 3a: Schule – eine schöne Zeit?", src: "Kapitel 2 · Übung 3a · Erinnerungen an die Schule",
+      instr: "Lies die Einträge auf der Schulplattform. Je zwei Einträge passen zusammen.",
+      reading: "1 Ole Jansen (2005–2014): Ich wollte immer erwachsen sein. Das verstehe ich jetzt gar nicht mehr. In der Schule hatte ich so viel Freizeit. Und sechs Wochen Sommerferien! Da musste man nichts machen und konnte immer ins Schwimmbad fahren.\n\n2 Sorin Popa (1993–1998): Ich bin erst mit 14 Jahren nach Deutschland gekommen. Am Anfang war es schwer, ich konnte ja die Sprache nicht richtig sprechen. Aber nach ein paar Monaten hatte ich viele Freunde und dann war alles gut. Ich hatte mit ihnen immer einen Riesenspaß! Hauptsache, wir konnten uns jeden Tag sehen.\n\n3 Sybille Michel (1996–2002): Wer kennt noch die Englischlehrerin Frau Lindner? Wir sollten jeden Tag 30 Wörter lernen und mussten dreimal pro Woche einen Vokabeltest schreiben. Man durfte keinen Fehler machen, sie war sofort wütend. Zum Glück hatte ich auch tolle Lehrer und der Direktor war nett!\n\n4 Nael Sanchez (2003–2012): Ich musste jeden Tag schon um sechs Uhr aufstehen. Schrecklich! Ich habe auf dem Land gewohnt und musste mit dem Bus um sieben Uhr zur Schule fahren.\n\nA Kati Grubens (1993–2000): Ja, Frau Lindner war sehr streng. Aber ich denke gern an die Schule. Ich hatte gute Lehrer und der Unterricht hat meistens Spaß gemacht. Ich habe kurz vor dem Abitur die Schule gewechselt, aber mit vielen Freunden von der alten Schule habe ich heute noch Kontakt.\n\nB Anna Keindl (2010–2019): Ich musste erst um Viertel nach sieben aufstehen, immer noch früh … Jetzt bin ich an der Uni und kann wenigstens an zwei Tagen später kommen.\n\nC Liam Davis (1989–1998): Oh ja, die Freunde waren auch für mich immer wichtig. Ich habe viele lustige Erinnerungen an die Schulzeit. Die Partys waren auch immer witzig. Nur das Essen in der Cafeteria war furchtbar.\n\nD Emin Özer (2006–2015): Ja, das kenne ich gut. Jetzt arbeite ich in einem Reisebüro und habe so wenig Zeit. In der Schulzeit konnte ich nachmittags meine Freunde treffen und alle paar Wochen waren Ferien. Ich konnte ausschlafen! Aber heute …",
+      items: [
+        { type:"mc", q:"1 Ole Jansen – welcher Eintrag passt dazu?", opts:"K2A", ans:3, expl:"Freizeit und Ferien: Ole und Emin." },
+        { type:"mc", q:"2 Sorin Popa – welcher Eintrag passt dazu?", opts:"K2A", ans:2, expl:"Gute Freunde: Sorin und Liam." },
+        { type:"mc", q:"3 Sybille Michel – welcher Eintrag passt dazu?", opts:"K2A", ans:0, expl:"Die strenge Lehrerin Frau Lindner: Sybille und Kati." },
+        { type:"mc", q:"4 Nael Sanchez – welcher Eintrag passt dazu?", opts:"K2A", ans:1, expl:"Früh aufstehen: Nael und Anna." },
+        { type:"mc", q:"Worüber schreiben Nael und Anna?", opts:["Freizeit und Ferien","Gute Freunde","Eine strenge Lehrerin","Früh aufstehen"], ans:3 },
+        { type:"tf", q:"Ole hatte in der Schule viel Freizeit.", ans:"R" },
+        { type:"tf", q:"Sorin konnte am Anfang gut Deutsch sprechen.", ans:"F", expl:"„Ich konnte ja die Sprache nicht richtig sprechen.“" },
+        { type:"tf", q:"Bei Frau Lindner mussten die Schüler dreimal pro Woche einen Vokabeltest schreiben.", ans:"R" },
+        { type:"tf", q:"Nael hat in der Stadt gewohnt.", ans:"F", expl:"„Ich habe auf dem Land gewohnt.“" },
+        { type:"tf", q:"Kati hat heute noch Kontakt mit Freunden von der alten Schule.", ans:"R" },
+        { type:"tf", q:"Anna muss an der Uni jeden Tag früh aufstehen.", ans:"F", expl:"„… kann wenigstens an zwei Tagen später kommen.“" },
+        { type:"tf", q:"Liam fand das Essen in der Cafeteria gut.", ans:"F", expl:"„Nur das Essen in der Cafeteria war furchtbar.“" },
+        { type:"tf", q:"Emin arbeitet jetzt in einem Reisebüro.", ans:"R" }
+      ]
+    },
+    {
       id: "k23b", title: "Schule – und dann? (Übung 3b)", src: "Kapitel 2 · Übung 3b",
       instr: "Welches Ende (A–G) passt zum Satzanfang?",
       items: [
@@ -2336,15 +2401,20 @@ const GRAMMAR = [
       ]
     },
     {
-      id: "k2radio", title: "Radiosendung über Christian", src: "Kapitel 2 · Hörtext (im Unterricht) – Lösung von der Folie",
-      instr: "Was fand Christian an der Schule gut? Lies vorher Abschnitt 6 im Tab „Lernen“.",
+      id: "k2radio", title: "Übung 3c: Radiosendung über Christian", src: "Kapitel 2 · Übung 3c · Hörtext",
+      instr: "Hör die Radiosendung. Was hat Christian in der Schule gefallen, was nicht? Drei Ausdrücke kommen nicht vor.",
+      audio: "audio/k2-christian.mp3",
       items: [
-        { type:"tf", q:"Christian fand Schulausflüge gut.", ans:"R" },
-        { type:"tf", q:"Christian fand Sprachen gut.", ans:"F" },
-        { type:"tf", q:"Christian fand die Pausen und die Freunde in der Schule gut.", ans:"R" },
-        { type:"tf", q:"Christian fand Hausaufgaben gut.", ans:"F" },
-        { type:"tf", q:"Christian fand die Ferien gut.", ans:"R" },
-        { type:"tf", q:"Christian fand das Essen in der Schulkantine gut.", ans:"F" }
+        { type:"mc", q:"Freunde in der Schule", opts:"K2R", ans:0 },
+        { type:"mc", q:"Pausen", opts:"K2R", ans:0 },
+        { type:"mc", q:"Lehrer / Lehrerinnen", opts:"K2R", ans:2 },
+        { type:"mc", q:"Hausaufgaben", opts:"K2R", ans:1 },
+        { type:"mc", q:"Schulausflüge", opts:"K2R", ans:0 },
+        { type:"mc", q:"Sprachen", opts:"K2R", ans:1 },
+        { type:"mc", q:"Essen in der Schulkantine", opts:"K2R", ans:1 },
+        { type:"mc", q:"Biologieunterricht", opts:"K2R", ans:2 },
+        { type:"mc", q:"Ferien", opts:"K2R", ans:0 },
+        { type:"mc", q:"Sport", opts:"K2R", ans:2 }
       ]
     },
     {
@@ -3270,7 +3340,7 @@ function quizHTML(u){
     ${u.groups.map(g => `<div class="group" id="g-${u.id}-${g.id}">
       <div class="ghead"><h3>${esc(g.title)}</h3><span class="src">${esc(g.src)}</span></div>
       <p class="instr">${esc(g.instr)}</p>
-      ${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}
+      ${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}${g.audio ? `<div class="gaudio"><span>🎧 Hörtext · Listening</span><audio controls preload="none" src="${g.audio}"></audio></div>` : ""}
       ${g.flag ? `<p><span class="tag flag">⚑ ${esc(g.flag)}</span></p>` : ""}
       ${g.items.map(it => itemHTML(it, "practice", it.n)).join("")}
     </div>`).join("")}
@@ -3328,7 +3398,7 @@ function examHTML(u){
     ${u.groups.map(g => `<div class="group">
       <div class="ghead"><h3>${esc(g.title)}</h3><span class="src">${esc(g.src)}</span></div>
       <p class="instr">${esc(g.instr)}</p>
-      ${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}
+      ${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}${g.audio ? `<div class="gaudio"><span>🎧 Hörtext · Listening</span><audio controls preload="none" src="${g.audio}"></audio></div>` : ""}
       ${g.items.map(it => itemHTML(it, "exam", ++k).replace('data-id="', 'data-eid="')).join("")}
     </div>`).join("")}
     <div class="actions"><button type="button" class="btn yellow" data-act="submit" id="submitbtn">✔ Test abgeben</button><span class="hint" id="unanswered"></span></div>`;
@@ -3515,7 +3585,7 @@ function xStart(ids, title, retry){
   <div id="xexam">${its.map(it => {
     let head = "";
     if (it.group !== lastG){ lastG = it.group; const g = it.group;
-      head = `<div class="ghead xg"><h3>${esc(g.title)}</h3><span class="src">${esc(unitLabel(it.unit))}</span></div>${g.instr ? `<p class="instr">${esc(g.instr)}</p>` : ""}${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}`; }
+      head = `<div class="ghead xg"><h3>${esc(g.title)}</h3><span class="src">${esc(unitLabel(it.unit))}</span></div>${g.instr ? `<p class="instr">${esc(g.instr)}</p>` : ""}${g.reading ? `<div class="reading">${esc(g.reading)}</div>` : ""}${g.audio ? `<div class="gaudio"><span>🎧 Hörtext · Listening</span><audio controls preload="none" src="${g.audio}"></audio></div>` : ""}`; }
     return head + itemHTML(it, "exam", ++k).replace('data-id="', 'data-xid="');
   }).join("")}</div>
   <div id="xresult"></div>
