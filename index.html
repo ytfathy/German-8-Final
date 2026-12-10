@@ -2323,6 +2323,29 @@ const GRAMMAR = [
       ]
     },
     {
+      id: "k21b", title: "Übung 1b: Was haben diese Leute nach der Schule gemacht?", src: "Kapitel 2 · Übung 1b · Hörtext 1–5",
+      instr: "Hör die fünf Gespräche (1 Ayla · 2 Luis · 3 Simone · 4 Pablo · 5 Frieda). Was haben sie zuerst gemacht, was machen sie jetzt?",
+      audio: "audio/k2-1b.mp3",
+      items: [
+        { type:"gap", q:"1. Ayla: zuerst ein Praktikum in einer Werbeagentur → dann ___ in Augsburg → jetzt ___", gaps:[{opts:"K2D", ans:["Grafik studieren"]},{opts:"K2D", ans:["Grafikerin bei einer Zeitschrift"]}] },
+        { type:"gap", q:"2. Luis: zuerst ein Jahr ___ → dann zwei Jahre ___ → jetzt Ausbildung zum ___", gaps:[{opts:"K2D", ans:["durch Südamerika reisen"]},{opts:"K2D", ans:["auf Messen jobben"]},{opts:"K2D", ans:["Altenpfleger"]}] },
+        { type:"gap", q:"3. Simone: zuerst ein Jahr als ___ → jetzt ___", gaps:[{opts:"K2D", ans:["Au-pair in England"]},{opts:"K2D", ans:["Informatik studieren"]}] },
+        { type:"gap", q:"4. Pablo: zuerst ___ (in einem Sportgeschäft) → jetzt Ausbildung zum ___", gaps:[{opts:"K2D", ans:["als Verkäufer arbeiten"]},{opts:"K2D", ans:["Hotelkaufmann"]}] },
+        { type:"gap", q:"5. Frieda: zuerst Ausbildung zur ___ → jetzt ___", gaps:[{opts:"K2D", ans:["Krankenschwester"]},{opts:"K2D", ans:["Medizin studieren"]}] },
+        { type:"mc", q:"Was macht Ayla jetzt?", opts:"K2C", ans:2 },
+        { type:"mc", q:"Was macht Luis jetzt?", opts:"K2C", ans:2 },
+        { type:"mc", q:"Was macht Simone jetzt?", opts:"K2C", ans:1 },
+        { type:"mc", q:"Was macht Pablo jetzt?", opts:"K2C", ans:2 },
+        { type:"mc", q:"Was macht Frieda jetzt?", opts:"K2C", ans:1 },
+        { type:"mc", q:"Warum war Simone Au-pair in England?", opts:["Sie wollte Geld verdienen.","Sie war in der Schule nicht so gut in Englisch – und für Informatik braucht man Englisch.","Sie hatte keinen Studienplatz."], ans:1 },
+        { type:"mc", q:"Warum hat Pablo zuerst als Verkäufer gearbeitet?", opts:["Er wollte schnell Geld verdienen.","Er wusste nicht, was er machen soll.","Er reist gern."], ans:0 },
+        { type:"mc", q:"Warum hat Frieda nicht gleich Medizin studiert?", opts:["Sie wollte zuerst reisen.","Sie hat keinen Studienplatz bekommen.","Sie wollte Krankenschwester bleiben."], ans:1 },
+        { type:"mc", q:"Warum ist Luis durch Südamerika gereist?", opts:["Er hatte keine Ahnung, was er machen soll: Ausbildung oder Studium?","Er wollte Spanisch lernen.","Er hat dort auf Messen gejobbt."], ans:0 },
+        { type:"mc", q:"Wo studiert Frieda Medizin?", opts:["in Augsburg","in Dresden","in Ulm"], ans:2 },
+        { type:"mc", q:"Wo studiert Simone Informatik?", opts:["in Augsburg","in Dresden","in Ulm"], ans:1 }
+      ]
+    },
+    {
       id: "k2def", title: "Wer macht was? Berufe und Pläne erklärt", src: "Präsentation Kapitel 2 · Vokabeln",
       instr: "Lies die Erklärung und wähle den passenden Beruf oder Plan.",
       items: [
