@@ -1443,6 +1443,7 @@ const OPTS = {
   POS10: ["1","2","3","4","5","6","7","8","9","10"],
   POS4: ["1","2","3","4"],
   K2C: ["Schule","Studium","Ausbildung / Beruf"],
+  K2M: ["das Au-pair","der Hotelkaufmann, die Hotelkauffrau","der Verkäufer, die Verkäuferin","Medizin studieren","der Informatiker, die Informatikerin","auf Messen jobben","der Grafiker, die Grafikerin","der Altenpfleger, die Altenpflegerin","die Krankenschwester, der Krankenpfleger"],
   K2D: ["Informatik studieren","Krankenschwester","Grafikerin bei einer Zeitschrift","als Verkäufer arbeiten","Altenpfleger","Hotelkaufmann","Au-pair in England","Grafik studieren","durch Südamerika reisen","auf Messen jobben","Medizin studieren"],
   K2A: ["A · Kati Grubens","B · Anna Keindl","C · Liam Davis","D · Emin Özer"],
   K2R: ["😊 hat ihm gefallen","☹️ hat ihm nicht gefallen","— kommt nicht vor"],
@@ -2302,6 +2303,19 @@ const GRAMMAR = [
       ]
     },
     {
+      id: "k2ww", title: "Wordwall-Quiz: Was hat sie / er gemacht?", src: "W5 · Wordwall Vocabulary Quiz · 7 Fragen",
+      instr: "Zwei Wörter passen in die Lücke. Wähle das richtige Paar.",
+      items: [
+        { type:"mc", q:"1. Theresa hat in der Schule meistens gute Noten ___.", opts:["bekommen / gehabt","gehabt / studiert","bekommen / studiert"], ans:0, expl:"Noten bekommen / Noten haben. studieren passt nur zur Universität." },
+        { type:"mc", q:"2. Nach dem Abitur möchte sie ein Studium ___.", opts:["anfangen / lernen","anfangen / beginnen","lernen / beginnen"], ans:1, expl:"ein Studium anfangen = ein Studium beginnen." },
+        { type:"mc", q:"3. Thomas hat in der Grundschule viel ___.", opts:["studiert / gelernt","studiert / gelesen","gelernt / gelesen"], ans:2, expl:"In der Schule lernt man. studieren = an der Universität." },
+        { type:"mc", q:"4. Dann ist er in die Hauptschule ___.", opts:["gegangen / besucht","gegangen / gekommen","besucht / gekommen"], ans:1, expl:"ist … gegangen / gekommen (mit sein). Aber: Er hat die Hauptschule besucht." },
+        { type:"mc", q:"5. Anne hat in diesem Jahr den Realschulabschluss ___.", opts:["gemacht / geschafft","gemacht / gefunden","geschafft / gefunden"], ans:0, expl:"einen Abschluss machen / schaffen." },
+        { type:"mc", q:"6. In den Sommerferien hat sie (als Rettungsschwimmerin) ___.", opts:["gejobbt / gearbeitet","gejobbt / gemacht","gearbeitet / gemacht"], ans:0, expl:"jobben = für kurze Zeit arbeiten." },
+        { type:"mc", q:"7. Jetzt möchte sie eine Ausbildung zur Krankenschwester ___.", opts:["machen / lernen","beginnen / lernen","machen / beginnen"], ans:2, expl:"eine Ausbildung machen / beginnen." }
+      ]
+    },
+    {
       id: "k21a", title: "Übung 1a: Schule, Studium oder Ausbildung?", src: "Kapitel 2 · Übung 1a",
       instr: "Wo passt das Wort? (Das Fach, die Note und das Zeugnis passen überall – sie sind hier nicht dabei.)",
       items: [
@@ -2360,6 +2374,21 @@ const GRAMMAR = [
         { type:"gap", q:"Nach dem Abi möchte ich ___ und neue Kulturen kennenlernen.", gaps:[{opts:"K2D", ans:["durch Südamerika reisen"]}] },
         { type:"gap", q:"Ich möchte ___ und beim Aufbau der Stände helfen.", gaps:[{opts:"K2D", ans:["auf Messen jobben"]}] },
         { type:"gap", q:"Sie will ___, um später Ärztin zu werden.", gaps:[{opts:"K2D", ans:["Medizin studieren"]}] }
+      ]
+    },
+    {
+      id: "k2wwm", title: "Wordwall-Zuordnung: Wer ist auf dem Bild?", src: "W5 · Wordwall Matching · 9 Bilder",
+      instr: "Lies die Bildbeschreibung. Welcher Beruf oder Plan passt?",
+      items: [
+        { type:"mc", q:"🎓 Ein großer Hörsaal voller Studenten in weißen Kitteln.", opts:"K2M", ans:3 },
+        { type:"mc", q:"🧓 Eine junge Frau hilft einer alten Frau mit dem Rollator.", opts:"K2M", ans:7 },
+        { type:"mc", q:"🥦 Ein Mann im Geschäft steht vor Obst und Gemüse und berät Kunden.", opts:"K2M", ans:2 },
+        { type:"mc", q:"🩺 Junge Leute in blauer Kleidung arbeiten im Krankenhaus.", opts:"K2M", ans:8 },
+        { type:"mc", q:"🏨 Ein Mann an der Rezeption begrüßt Gäste im Hotel.", opts:"K2M", ans:1 },
+        { type:"mc", q:"👧 Eine junge Frau macht für ein kleines Kind Frühstück – in einer Gastfamilie.", opts:"K2M", ans:0 },
+        { type:"mc", q:"🎨 Eine Frau gestaltet am Bildschirm Seiten mit Bildern und Texten.", opts:"K2M", ans:6 },
+        { type:"mc", q:"💻 Ein junger Mann schreibt am Computer Programme.", opts:"K2M", ans:4 },
+        { type:"mc", q:"🎪 Zwei junge Frauen stehen mit Prospekten an einem Messestand.", opts:"K2M", ans:5 }
       ]
     },
     {
